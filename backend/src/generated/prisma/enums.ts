@@ -9,7 +9,11 @@
 * 🟢 You can import this file directly.
 */
 
+export const ReviewStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ADDITIONAL_REVIEW_REQUIRED: 'ADDITIONAL_REVIEW_REQUIRED'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus]

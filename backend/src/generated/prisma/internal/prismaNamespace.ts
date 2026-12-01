@@ -398,7 +398,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Patient: 'Patient',
-  ClinicalObservation: 'ClinicalObservation'
+  ClinicalObservation: 'ClinicalObservation',
+  HumanReview: 'HumanReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "patient" | "clinicalObservation"
+    modelProps: "patient" | "clinicalObservation" | "humanReview"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -566,6 +567,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HumanReview: {
+      payload: Prisma.$HumanReviewPayload<ExtArgs>
+      fields: Prisma.HumanReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HumanReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HumanReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.HumanReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HumanReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>
+        }
+        findMany: {
+          args: Prisma.HumanReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>[]
+        }
+        create: {
+          args: Prisma.HumanReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>
+        }
+        createMany: {
+          args: Prisma.HumanReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HumanReviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>[]
+        }
+        delete: {
+          args: Prisma.HumanReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>
+        }
+        update: {
+          args: Prisma.HumanReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.HumanReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HumanReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HumanReviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.HumanReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HumanReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.HumanReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHumanReview>
+        }
+        groupBy: {
+          args: Prisma.HumanReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HumanReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HumanReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HumanReviewCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -632,6 +707,25 @@ export const ClinicalObservationScalarFieldEnum = {
 } as const
 
 export type ClinicalObservationScalarFieldEnum = (typeof ClinicalObservationScalarFieldEnum)[keyof typeof ClinicalObservationScalarFieldEnum]
+
+
+export const HumanReviewScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  modelClassification: 'modelClassification',
+  totalAlerts: 'totalAlerts',
+  totalExplanations: 'totalExplanations',
+  reviewStatus: 'reviewStatus',
+  escalationRequired: 'escalationRequired',
+  escalationReason: 'escalationReason',
+  clinicianId: 'clinicianId',
+  clinicianRemarks: 'clinicianRemarks',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HumanReviewScalarFieldEnum = (typeof HumanReviewScalarFieldEnum)[keyof typeof HumanReviewScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -717,6 +811,27 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReviewStatus'
+ */
+export type EnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ReviewStatus[]'
+ */
+export type ListEnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 /**
@@ -872,6 +987,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   patient?: Prisma.PatientOmit
   clinicalObservation?: Prisma.ClinicalObservationOmit
+  humanReview?: Prisma.HumanReviewOmit
 }
 
 /* Types for Logging */

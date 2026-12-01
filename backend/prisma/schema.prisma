@@ -17,6 +17,7 @@ model Patient {
   updatedAt    DateTime              @updatedAt
 
   observations ClinicalObservation[]
+  reviews      HumanReview[]
 }
 
 model ClinicalObservation {
@@ -37,4 +38,38 @@ model ClinicalObservation {
   createdAt   DateTime @default(now())
 
   @@index([patientId, recordedAt])
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ADDITIONAL_REVIEW_REQUIRED
+}
+
+model HumanReview {
+  id                  String       @id @default(uuid())
+
+  patientId           String
+  patient             Patient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  modelClassification String?
+  totalAlerts         Int          @default(0)
+  totalExplanations   Int          @default(0)
+
+  reviewStatus        ReviewStatus @default(PENDING)
+
+  escalationRequired Boolean      @default(true)
+  escalationReason   String?
+
+  clinicianId        String?
+  clinicianRemarks   String?
+  reviewedAt         DateTime?
+
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@index([patientId])
+  @@index([reviewStatus])
+  @@index([createdAt])
 }

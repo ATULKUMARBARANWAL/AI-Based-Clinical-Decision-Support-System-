@@ -10,4 +10,5 @@
  */
 export type * from './models/Patient.js'
 export type * from './models/ClinicalObservation.js'
+export type * from './models/HumanReview.js'
 export type * from './commonInputTypes.js'

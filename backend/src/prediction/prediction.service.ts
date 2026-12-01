@@ -3,11 +3,13 @@ import {
   Injectable,
   BadGatewayException,
   NotFoundException,
+  InternalServerErrorException,
 } from '@nestjs/common';
 
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { ReviewStatus } from '../generated/prisma/client.js';
 
 interface PatientSymptomsInput {
   Fever: string;
@@ -99,6 +101,7 @@ export class PredictionService {
 
   // ==========================================
   // POSTGRESQL -> PYTHON AI AGENT WORKFLOW
+  // AUTOMATIC HUMAN REVIEW PERSISTENCE
   // ==========================================
 
   async runPatientWorkflow(
@@ -135,11 +138,9 @@ export class PredictionService {
     // =====================================
 
     const patientData = {
-      // Patient identity
       patient_id: patient.id,
       patient_name: patient.name,
 
-      // Patient information
       Fever: input.Fever,
       Cough: input.Cough,
       Fatigue: input.Fatigue,
@@ -149,7 +150,6 @@ export class PredictionService {
       'Blood Pressure': input['Blood Pressure'],
       'Cholesterol Level': input['Cholesterol Level'],
 
-      // Latest clinical observation
       observation_data: observation
         ? {
             heartRate: observation.heartRate,
@@ -162,7 +162,6 @@ export class PredictionService {
           }
         : null,
 
-      // Observation history for Trend Analysis Agent
       observation_history: observations.map((item) => ({
         heartRate: item.heartRate,
         systolicBP: item.systolicBP,
@@ -174,18 +173,16 @@ export class PredictionService {
       })),
     };
 
-    // =====================================
-    // STEP 4: LOG OUTGOING PAYLOAD
-    // =====================================
-
     console.log(
       'Payload sent to Python:',
       JSON.stringify(patientData, null, 2),
     );
 
     // =====================================
-    // STEP 5: SEND DATA TO PYTHON AI SERVICE
+    // STEP 4: EXECUTE PYTHON AI WORKFLOW
     // =====================================
+
+    let workflowResponse: any;
 
     try {
       const response = await firstValueFrom(
@@ -195,27 +192,7 @@ export class PredictionService {
         ),
       );
 
-      // =====================================
-      // STEP 6: RETURN COMPLETE RESPONSE
-      // =====================================
-
-      return {
-        status: 'success',
-
-        patient: {
-          id: patient.id,
-          name: patient.name,
-          age: patient.age,
-          gender: patient.gender,
-        },
-
-        observationFound: observation !== null,
-
-        observationsSent: observations.length,
-
-        result: response.data,
-      };
-
+      workflowResponse = response.data;
     } catch (error: any) {
       console.error('Python API status:', error.response?.status);
 
@@ -230,5 +207,95 @@ export class PredictionService {
         'Python AI agent workflow service is unavailable',
       );
     }
+
+    // =====================================
+    // STEP 5: EXTRACT HUMAN REVIEW RESULT
+    // =====================================
+
+    const humanReview =
+      workflowResponse?.agent_workflow?.human_review;
+
+    const reviewCase = humanReview?.review_case;
+
+    if (!reviewCase) {
+      console.error(
+        'Human review case missing from Python response:',
+        JSON.stringify(workflowResponse, null, 2),
+      );
+
+      throw new BadGatewayException(
+        'Human review information missing from AI workflow response',
+      );
+    }
+
+    // =====================================
+    // STEP 6: SAVE REVIEW CASE IN POSTGRESQL
+    // =====================================
+
+    let savedReview;
+
+    try {
+      savedReview = await this.prisma.humanReview.create({
+        data: {
+          // Use patient ID fetched from PostgreSQL
+          patientId: patient.id,
+
+          modelClassification:
+            reviewCase.model_classification ?? null,
+
+          totalAlerts:
+            reviewCase.total_alerts ?? 0,
+
+          totalExplanations:
+            reviewCase.total_explanations ?? 0,
+
+          reviewStatus: ReviewStatus.PENDING,
+
+          escalationRequired:
+            humanReview.escalation_required ?? true,
+
+          escalationReason:
+            humanReview.escalation_reason ??
+            'Clinical decision support outputs require authorised clinician review.',
+        },
+      });
+
+      console.log(
+        'Human review case saved successfully:',
+        savedReview.id,
+      );
+    } catch (error: any) {
+      console.error(
+        'Human review database save error:',
+        error.message,
+      );
+
+      throw new InternalServerErrorException(
+        'AI workflow completed, but human review case could not be saved',
+      );
+    }
+
+    // =====================================
+    // STEP 7: RETURN COMPLETE RESPONSE
+    // =====================================
+
+    return {
+      status: 'success',
+
+      patient: {
+        id: patient.id,
+        name: patient.name,
+        age: patient.age,
+        gender: patient.gender,
+      },
+
+      observationFound: observation !== null,
+
+      observationsSent: observations.length,
+
+      result: workflowResponse,
+
+      humanReviewRecord: savedReview,
+    };
   }
 }

@@ -27,3 +27,8 @@ export type Patient = Prisma.PatientModel
  * 
  */
 export type ClinicalObservation = Prisma.ClinicalObservationModel
+/**
+ * Model HumanReview
+ * 
+ */
+export type HumanReview = Prisma.HumanReviewModel

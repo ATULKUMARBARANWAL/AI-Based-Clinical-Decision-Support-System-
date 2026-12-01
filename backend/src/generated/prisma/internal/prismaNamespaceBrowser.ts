@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Patient: 'Patient',
-  ClinicalObservation: 'ClinicalObservation'
+  ClinicalObservation: 'ClinicalObservation',
+  HumanReview: 'HumanReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -98,6 +99,25 @@ export const ClinicalObservationScalarFieldEnum = {
 } as const
 
 export type ClinicalObservationScalarFieldEnum = (typeof ClinicalObservationScalarFieldEnum)[keyof typeof ClinicalObservationScalarFieldEnum]
+
+
+export const HumanReviewScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  modelClassification: 'modelClassification',
+  totalAlerts: 'totalAlerts',
+  totalExplanations: 'totalExplanations',
+  reviewStatus: 'reviewStatus',
+  escalationRequired: 'escalationRequired',
+  escalationReason: 'escalationReason',
+  clinicianId: 'clinicianId',
+  clinicianRemarks: 'clinicianRemarks',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HumanReviewScalarFieldEnum = (typeof HumanReviewScalarFieldEnum)[keyof typeof HumanReviewScalarFieldEnum]
 
 
 export const SortOrder = {
