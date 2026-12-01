@@ -1,0 +1,74 @@
+
+# =================================
+# ENVIRONMENT VARIABLES & SECRETS
+# =================================
+.env
+.env.*
+!.env.example
+
+# =================================
+# NODE.JS / NEXT.JS / NESTJS
+# =================================
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+
+# =================================
+# PYTHON
+# =================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# =================================
+# MACHINE LEARNING MODELS
+# =================================
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+
+# =================================
+# DATASETS
+# =================================
+# Uncomment if you don't want datasets in Git
+# datasets/raw/
+# datasets/processed/
+
+# =================================
+# IDE & EDITORS
+# =================================
+.vscode/
+.idea/
+*.swp
+
+# =================================
+# LOGS
+# =================================
+*.log
+logs/
+
+# =================================
+# OS FILES
+# =================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =================================
+# TEMPORARY FILES
+# =================================
+*.tmp
+*.bak
