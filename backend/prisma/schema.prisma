@@ -8,6 +8,34 @@ datasource db {
   provider = "postgresql"
 }
 
+// ==========================================
+// USER AUTHENTICATION
+// ==========================================
+
+enum UserRole {
+  ADMIN
+  DOCTOR
+}
+
+model User {
+  id                  String   @id @default(uuid())
+  name                String
+  email               String   @unique
+  passwordHash        String
+  role                UserRole
+  isActive            Boolean  @default(true)
+  mustChangePassword  Boolean  @default(false)
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([role])
+}
+
+// ==========================================
+// PATIENT
+// ==========================================
+
 model Patient {
   id           String                @id @default(uuid())
   name         String
@@ -19,6 +47,10 @@ model Patient {
   observations ClinicalObservation[]
   reviews      HumanReview[]
 }
+
+// ==========================================
+// CLINICAL OBSERVATIONS
+// ==========================================
 
 model ClinicalObservation {
   id          String   @id @default(uuid())
@@ -40,6 +72,10 @@ model ClinicalObservation {
   @@index([patientId, recordedAt])
 }
 
+// ==========================================
+// HUMAN REVIEW
+// ==========================================
+
 enum ReviewStatus {
   PENDING
   APPROVED
@@ -60,11 +96,11 @@ model HumanReview {
   reviewStatus        ReviewStatus @default(PENDING)
 
   escalationRequired Boolean      @default(true)
-  escalationReason   String?
+  escalationReason    String?
 
-  clinicianId        String?
-  clinicianRemarks   String?
-  reviewedAt         DateTime?
+  clinicianId         String?
+  clinicianRemarks    String?
+  reviewedAt          DateTime?
 
   createdAt           DateTime     @default(now())
   updatedAt           DateTime     @updatedAt
