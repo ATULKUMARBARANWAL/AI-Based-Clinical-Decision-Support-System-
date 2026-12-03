@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Patient: 'Patient',
+  PatientAssignment: 'PatientAssignment',
   ClinicalObservation: 'ClinicalObservation',
   HumanReview: 'HumanReview'
 } as const
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "patient" | "clinicalObservation" | "humanReview"
+    modelProps: "user" | "patient" | "patientAssignment" | "clinicalObservation" | "humanReview"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -565,6 +566,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PatientCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PatientCountAggregateOutputType> | number
+        }
+      }
+    }
+    PatientAssignment: {
+      payload: Prisma.$PatientAssignmentPayload<ExtArgs>
+      fields: Prisma.PatientAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PatientAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PatientAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.PatientAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PatientAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.PatientAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.PatientAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.PatientAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PatientAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.PatientAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>
+        }
+        update: {
+          args: Prisma.PatientAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PatientAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PatientAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PatientAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PatientAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PatientAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.PatientAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePatientAssignment>
+        }
+        groupBy: {
+          args: Prisma.PatientAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PatientAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PatientAssignmentCountAggregateOutputType> | number
         }
       }
     }
@@ -782,6 +857,16 @@ export const PatientScalarFieldEnum = {
 export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeof PatientScalarFieldEnum]
 
 
+export const PatientAssignmentScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  patientId: 'patientId',
+  createdAt: 'createdAt'
+} as const
+
+export type PatientAssignmentScalarFieldEnum = (typeof PatientAssignmentScalarFieldEnum)[keyof typeof PatientAssignmentScalarFieldEnum]
+
+
 export const ClinicalObservationScalarFieldEnum = {
   id: 'id',
   patientId: 'patientId',
@@ -791,6 +876,19 @@ export const ClinicalObservationScalarFieldEnum = {
   spo2: 'spo2',
   temperature: 'temperature',
   glucose: 'glucose',
+  fever: 'fever',
+  cough: 'cough',
+  fatigue: 'fatigue',
+  difficultyBreathing: 'difficultyBreathing',
+  bloodPressureCategory: 'bloodPressureCategory',
+  cholesterolLevel: 'cholesterolLevel',
+  painLevel: 'painLevel',
+  sleepQuality: 'sleepQuality',
+  activityLevel: 'activityLevel',
+  medicationName: 'medicationName',
+  medicationAdherence: 'medicationAdherence',
+  additionalSymptoms: 'additionalSymptoms',
+  clinicalNotes: 'clinicalNotes',
   source: 'source',
   recordedAt: 'recordedAt',
   createdAt: 'createdAt'
@@ -922,6 +1020,76 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BloodPressureCategory'
+ */
+export type EnumBloodPressureCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BloodPressureCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'BloodPressureCategory[]'
+ */
+export type ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BloodPressureCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CholesterolLevel'
+ */
+export type EnumCholesterolLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CholesterolLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'CholesterolLevel[]'
+ */
+export type ListEnumCholesterolLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CholesterolLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SleepQuality'
+ */
+export type EnumSleepQualityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SleepQuality'>
+    
+
+
+/**
+ * Reference to a field of type 'SleepQuality[]'
+ */
+export type ListEnumSleepQualityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SleepQuality[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ActivityLevel'
+ */
+export type EnumActivityLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'ActivityLevel[]'
+ */
+export type ListEnumActivityLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MedicationAdherence'
+ */
+export type EnumMedicationAdherenceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MedicationAdherence'>
+    
+
+
+/**
+ * Reference to a field of type 'MedicationAdherence[]'
+ */
+export type ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MedicationAdherence[]'>
     
 
 
@@ -1091,6 +1259,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   patient?: Prisma.PatientOmit
+  patientAssignment?: Prisma.PatientAssignmentOmit
   clinicalObservation?: Prisma.ClinicalObservationOmit
   humanReview?: Prisma.HumanReviewOmit
 }

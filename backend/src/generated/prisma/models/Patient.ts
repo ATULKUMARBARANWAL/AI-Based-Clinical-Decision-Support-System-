@@ -226,6 +226,7 @@ export type PatientWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   observations?: Prisma.ClinicalObservationListRelationFilter
   reviews?: Prisma.HumanReviewListRelationFilter
+  assignments?: Prisma.PatientAssignmentListRelationFilter
 }
 
 export type PatientOrderByWithRelationInput = {
@@ -237,6 +238,7 @@ export type PatientOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   observations?: Prisma.ClinicalObservationOrderByRelationAggregateInput
   reviews?: Prisma.HumanReviewOrderByRelationAggregateInput
+  assignments?: Prisma.PatientAssignmentOrderByRelationAggregateInput
 }
 
 export type PatientWhereUniqueInput = Prisma.AtLeast<{
@@ -251,6 +253,7 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Patient"> | Date | string
   observations?: Prisma.ClinicalObservationListRelationFilter
   reviews?: Prisma.HumanReviewListRelationFilter
+  assignments?: Prisma.PatientAssignmentListRelationFilter
 }, "id">
 
 export type PatientOrderByWithAggregationInput = {
@@ -288,6 +291,7 @@ export type PatientCreateInput = {
   updatedAt?: Date | string
   observations?: Prisma.ClinicalObservationCreateNestedManyWithoutPatientInput
   reviews?: Prisma.HumanReviewCreateNestedManyWithoutPatientInput
+  assignments?: Prisma.PatientAssignmentCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateInput = {
@@ -299,6 +303,7 @@ export type PatientUncheckedCreateInput = {
   updatedAt?: Date | string
   observations?: Prisma.ClinicalObservationUncheckedCreateNestedManyWithoutPatientInput
   reviews?: Prisma.HumanReviewUncheckedCreateNestedManyWithoutPatientInput
+  assignments?: Prisma.PatientAssignmentUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUpdateInput = {
@@ -310,6 +315,7 @@ export type PatientUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   observations?: Prisma.ClinicalObservationUpdateManyWithoutPatientNestedInput
   reviews?: Prisma.HumanReviewUpdateManyWithoutPatientNestedInput
+  assignments?: Prisma.PatientAssignmentUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateInput = {
@@ -321,6 +327,7 @@ export type PatientUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   observations?: Prisma.ClinicalObservationUncheckedUpdateManyWithoutPatientNestedInput
   reviews?: Prisma.HumanReviewUncheckedUpdateManyWithoutPatientNestedInput
+  assignments?: Prisma.PatientAssignmentUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateManyInput = {
@@ -398,6 +405,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type PatientCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutAssignmentsInput, Prisma.PatientUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.PatientWhereUniqueInput
+}
+
+export type PatientUpdateOneRequiredWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.PatientCreateWithoutAssignmentsInput, Prisma.PatientUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.PatientUpsertWithoutAssignmentsInput
+  connect?: Prisma.PatientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.PatientUpdateWithoutAssignmentsInput>, Prisma.PatientUncheckedUpdateWithoutAssignmentsInput>
+}
+
 export type PatientCreateNestedOneWithoutObservationsInput = {
   create?: Prisma.XOR<Prisma.PatientCreateWithoutObservationsInput, Prisma.PatientUncheckedCreateWithoutObservationsInput>
   connectOrCreate?: Prisma.PatientCreateOrConnectWithoutObservationsInput
@@ -426,6 +447,66 @@ export type PatientUpdateOneRequiredWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PatientUpdateToOneWithWhereWithoutReviewsInput, Prisma.PatientUpdateWithoutReviewsInput>, Prisma.PatientUncheckedUpdateWithoutReviewsInput>
 }
 
+export type PatientCreateWithoutAssignmentsInput = {
+  id?: string
+  name: string
+  age: number
+  gender: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  observations?: Prisma.ClinicalObservationCreateNestedManyWithoutPatientInput
+  reviews?: Prisma.HumanReviewCreateNestedManyWithoutPatientInput
+}
+
+export type PatientUncheckedCreateWithoutAssignmentsInput = {
+  id?: string
+  name: string
+  age: number
+  gender: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  observations?: Prisma.ClinicalObservationUncheckedCreateNestedManyWithoutPatientInput
+  reviews?: Prisma.HumanReviewUncheckedCreateNestedManyWithoutPatientInput
+}
+
+export type PatientCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.PatientWhereUniqueInput
+  create: Prisma.XOR<Prisma.PatientCreateWithoutAssignmentsInput, Prisma.PatientUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type PatientUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.PatientUpdateWithoutAssignmentsInput, Prisma.PatientUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.PatientCreateWithoutAssignmentsInput, Prisma.PatientUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.PatientWhereInput
+}
+
+export type PatientUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.PatientWhereInput
+  data: Prisma.XOR<Prisma.PatientUpdateWithoutAssignmentsInput, Prisma.PatientUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type PatientUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  age?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  observations?: Prisma.ClinicalObservationUpdateManyWithoutPatientNestedInput
+  reviews?: Prisma.HumanReviewUpdateManyWithoutPatientNestedInput
+}
+
+export type PatientUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  age?: Prisma.IntFieldUpdateOperationsInput | number
+  gender?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  observations?: Prisma.ClinicalObservationUncheckedUpdateManyWithoutPatientNestedInput
+  reviews?: Prisma.HumanReviewUncheckedUpdateManyWithoutPatientNestedInput
+}
+
 export type PatientCreateWithoutObservationsInput = {
   id?: string
   name: string
@@ -434,6 +515,7 @@ export type PatientCreateWithoutObservationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.HumanReviewCreateNestedManyWithoutPatientInput
+  assignments?: Prisma.PatientAssignmentCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutObservationsInput = {
@@ -444,6 +526,7 @@ export type PatientUncheckedCreateWithoutObservationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.HumanReviewUncheckedCreateNestedManyWithoutPatientInput
+  assignments?: Prisma.PatientAssignmentUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutObservationsInput = {
@@ -470,6 +553,7 @@ export type PatientUpdateWithoutObservationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.HumanReviewUpdateManyWithoutPatientNestedInput
+  assignments?: Prisma.PatientAssignmentUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutObservationsInput = {
@@ -480,6 +564,7 @@ export type PatientUncheckedUpdateWithoutObservationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.HumanReviewUncheckedUpdateManyWithoutPatientNestedInput
+  assignments?: Prisma.PatientAssignmentUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientCreateWithoutReviewsInput = {
@@ -490,6 +575,7 @@ export type PatientCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   observations?: Prisma.ClinicalObservationCreateNestedManyWithoutPatientInput
+  assignments?: Prisma.PatientAssignmentCreateNestedManyWithoutPatientInput
 }
 
 export type PatientUncheckedCreateWithoutReviewsInput = {
@@ -500,6 +586,7 @@ export type PatientUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   observations?: Prisma.ClinicalObservationUncheckedCreateNestedManyWithoutPatientInput
+  assignments?: Prisma.PatientAssignmentUncheckedCreateNestedManyWithoutPatientInput
 }
 
 export type PatientCreateOrConnectWithoutReviewsInput = {
@@ -526,6 +613,7 @@ export type PatientUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   observations?: Prisma.ClinicalObservationUpdateManyWithoutPatientNestedInput
+  assignments?: Prisma.PatientAssignmentUpdateManyWithoutPatientNestedInput
 }
 
 export type PatientUncheckedUpdateWithoutReviewsInput = {
@@ -536,6 +624,7 @@ export type PatientUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   observations?: Prisma.ClinicalObservationUncheckedUpdateManyWithoutPatientNestedInput
+  assignments?: Prisma.PatientAssignmentUncheckedUpdateManyWithoutPatientNestedInput
 }
 
 
@@ -546,11 +635,13 @@ export type PatientUncheckedUpdateWithoutReviewsInput = {
 export type PatientCountOutputType = {
   observations: number
   reviews: number
+  assignments: number
 }
 
 export type PatientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   observations?: boolean | PatientCountOutputTypeCountObservationsArgs
   reviews?: boolean | PatientCountOutputTypeCountReviewsArgs
+  assignments?: boolean | PatientCountOutputTypeCountAssignmentsArgs
 }
 
 /**
@@ -577,6 +668,13 @@ export type PatientCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types
   where?: Prisma.HumanReviewWhereInput
 }
 
+/**
+ * PatientCountOutputType without action
+ */
+export type PatientCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PatientAssignmentWhereInput
+}
+
 
 export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -587,6 +685,7 @@ export type PatientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   observations?: boolean | Prisma.Patient$observationsArgs<ExtArgs>
   reviews?: boolean | Prisma.Patient$reviewsArgs<ExtArgs>
+  assignments?: boolean | Prisma.Patient$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["patient"]>
 
@@ -621,6 +720,7 @@ export type PatientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type PatientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   observations?: boolean | Prisma.Patient$observationsArgs<ExtArgs>
   reviews?: boolean | Prisma.Patient$reviewsArgs<ExtArgs>
+  assignments?: boolean | Prisma.Patient$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PatientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -631,6 +731,7 @@ export type $PatientPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     observations: Prisma.$ClinicalObservationPayload<ExtArgs>[]
     reviews: Prisma.$HumanReviewPayload<ExtArgs>[]
+    assignments: Prisma.$PatientAssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1035,6 +1136,7 @@ export interface Prisma__PatientClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   observations<T extends Prisma.Patient$observationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$observationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalObservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Patient$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HumanReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignments<T extends Prisma.Patient$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Patient$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatientAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1508,6 +1610,30 @@ export type Patient$reviewsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.HumanReviewScalarFieldEnum | Prisma.HumanReviewScalarFieldEnum[]
+}
+
+/**
+ * Patient.assignments
+ */
+export type Patient$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PatientAssignment
+   */
+  select?: Prisma.PatientAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PatientAssignment
+   */
+  omit?: Prisma.PatientAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientAssignmentInclude<ExtArgs> | null
+  where?: Prisma.PatientAssignmentWhereInput
+  orderBy?: Prisma.PatientAssignmentOrderByWithRelationInput | Prisma.PatientAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.PatientAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PatientAssignmentScalarFieldEnum | Prisma.PatientAssignmentScalarFieldEnum[]
 }
 
 /**

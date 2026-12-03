@@ -18,16 +18,18 @@ enum UserRole {
 }
 
 model User {
-  id                  String   @id @default(uuid())
-  name                String
-  email               String   @unique
-  passwordHash        String
-  role                UserRole
-  isActive            Boolean  @default(true)
-  mustChangePassword  Boolean  @default(false)
+  id                 String   @id @default(uuid())
+  name               String
+  email              String   @unique
+  passwordHash       String
+  role               UserRole
+  isActive           Boolean  @default(true)
+  mustChangePassword Boolean  @default(false)
 
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignments PatientAssignment[]
 
   @@index([role])
 }
@@ -37,15 +39,70 @@ model User {
 // ==========================================
 
 model Patient {
-  id           String                @id @default(uuid())
-  name         String
-  age          Int
-  gender       String
-  createdAt    DateTime              @default(now())
-  updatedAt    DateTime              @updatedAt
+  id        String   @id @default(uuid())
+  name      String
+  age       Int
+  gender    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   observations ClinicalObservation[]
   reviews      HumanReview[]
+  assignments  PatientAssignment[]
+}
+
+// ==========================================
+// PATIENT ASSIGNMENT
+// ==========================================
+
+model PatientAssignment {
+  id        String @id @default(uuid())
+
+  doctorId  String
+  patientId String
+
+  doctor  User    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([doctorId, patientId])
+  @@index([doctorId])
+  @@index([patientId])
+}
+
+// ==========================================
+// OBSERVATION ENUMS
+// ==========================================
+
+enum BloodPressureCategory {
+  LOW
+  NORMAL
+  HIGH
+}
+
+enum CholesterolLevel {
+  LOW
+  NORMAL
+  HIGH
+}
+
+enum SleepQuality {
+  POOR
+  AVERAGE
+  GOOD
+}
+
+enum ActivityLevel {
+  LOW
+  MODERATE
+  HIGH
+}
+
+enum MedicationAdherence {
+  TAKEN
+  MISSED
+  NOT_APPLICABLE
 }
 
 // ==========================================
@@ -53,11 +110,13 @@ model Patient {
 // ==========================================
 
 model ClinicalObservation {
-  id          String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  patientId   String
-  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  // Patient Relation
+  patientId String
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
+  // Vital Signs
   heartRate   Float?
   systolicBP  Int?
   diastolicBP Int?
@@ -65,13 +124,35 @@ model ClinicalObservation {
   temperature Float?
   glucose     Float?
 
-  source      String   @default("manual")
-  recordedAt  DateTime @default(now())
-  createdAt   DateTime @default(now())
+  // Symptoms
+  fever               Boolean?
+  cough               Boolean?
+  fatigue             Boolean?
+  difficultyBreathing Boolean?
+
+  // Additional Clinical Information
+  bloodPressureCategory BloodPressureCategory?
+  cholesterolLevel      CholesterolLevel?
+  painLevel             Int?
+  sleepQuality          SleepQuality?
+  activityLevel         ActivityLevel?
+
+  // Medication Information
+  medicationName      String?
+  medicationAdherence MedicationAdherence?
+
+  // Clinical Notes
+  additionalSymptoms String? @db.Text
+  clinicalNotes      String? @db.Text
+
+  // Observation Metadata
+  source     String   @default("manual")
+  recordedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
 
   @@index([patientId, recordedAt])
 }
-
+ 
 // ==========================================
 // HUMAN REVIEW
 // ==========================================
@@ -84,26 +165,26 @@ enum ReviewStatus {
 }
 
 model HumanReview {
-  id                  String       @id @default(uuid())
+  id String @id @default(uuid())
 
-  patientId           String
-  patient             Patient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   modelClassification String?
-  totalAlerts         Int          @default(0)
-  totalExplanations   Int          @default(0)
+  totalAlerts          Int     @default(0)
+  totalExplanations    Int     @default(0)
 
-  reviewStatus        ReviewStatus @default(PENDING)
+  reviewStatus ReviewStatus @default(PENDING)
 
-  escalationRequired Boolean      @default(true)
-  escalationReason    String?
+  escalationRequired Boolean @default(true)
+  escalationReason   String?
 
-  clinicianId         String?
-  clinicianRemarks    String?
-  reviewedAt          DateTime?
+  clinicianId     String?
+  clinicianRemarks String?
+  reviewedAt       DateTime?
 
-  createdAt           DateTime     @default(now())
-  updatedAt           DateTime     @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([patientId])
   @@index([reviewStatus])

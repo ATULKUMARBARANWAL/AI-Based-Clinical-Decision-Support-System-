@@ -17,6 +17,51 @@ export const UserRole = {
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
+export const BloodPressureCategory = {
+  LOW: 'LOW',
+  NORMAL: 'NORMAL',
+  HIGH: 'HIGH'
+} as const
+
+export type BloodPressureCategory = (typeof BloodPressureCategory)[keyof typeof BloodPressureCategory]
+
+
+export const CholesterolLevel = {
+  LOW: 'LOW',
+  NORMAL: 'NORMAL',
+  HIGH: 'HIGH'
+} as const
+
+export type CholesterolLevel = (typeof CholesterolLevel)[keyof typeof CholesterolLevel]
+
+
+export const SleepQuality = {
+  POOR: 'POOR',
+  AVERAGE: 'AVERAGE',
+  GOOD: 'GOOD'
+} as const
+
+export type SleepQuality = (typeof SleepQuality)[keyof typeof SleepQuality]
+
+
+export const ActivityLevel = {
+  LOW: 'LOW',
+  MODERATE: 'MODERATE',
+  HIGH: 'HIGH'
+} as const
+
+export type ActivityLevel = (typeof ActivityLevel)[keyof typeof ActivityLevel]
+
+
+export const MedicationAdherence = {
+  TAKEN: 'TAKEN',
+  MISSED: 'MISSED',
+  NOT_APPLICABLE: 'NOT_APPLICABLE'
+} as const
+
+export type MedicationAdherence = (typeof MedicationAdherence)[keyof typeof MedicationAdherence]
+
+
 export const ReviewStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',

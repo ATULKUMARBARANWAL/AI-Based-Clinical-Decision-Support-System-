@@ -151,6 +151,61 @@ export type IntNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
+export type BoolNullableFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
+}
+
+export type EnumBloodPressureCategoryNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BloodPressureCategory | Prisma.EnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel> | $Enums.BloodPressureCategory | null
+}
+
+export type EnumCholesterolLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CholesterolLevel | Prisma.EnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCholesterolLevelNullableFilter<$PrismaModel> | $Enums.CholesterolLevel | null
+}
+
+export type EnumSleepQualityNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.SleepQuality | Prisma.EnumSleepQualityFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSleepQualityNullableFilter<$PrismaModel> | $Enums.SleepQuality | null
+}
+
+export type EnumActivityLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivityLevel | Prisma.EnumActivityLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumActivityLevelNullableFilter<$PrismaModel> | $Enums.ActivityLevel | null
+}
+
+export type StringNullableFilter<$PrismaModel = never> = {
+  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  mode?: Prisma.QueryMode
+  not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
+}
+
+export type EnumMedicationAdherenceNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MedicationAdherence | Prisma.EnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMedicationAdherenceNullableFilter<$PrismaModel> | $Enums.MedicationAdherence | null
+}
+
 export type SortOrderInput = {
   sort: Prisma.SortOrder
   nulls?: Prisma.NullsOrder
@@ -188,37 +243,52 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
-export type StringNullableFilter<$PrismaModel = never> = {
-  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  mode?: Prisma.QueryMode
-  not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
+export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
 }
 
-export type EnumReviewStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.ReviewStatus | Prisma.EnumReviewStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.ReviewStatus[] | Prisma.ListEnumReviewStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ReviewStatus[] | Prisma.ListEnumReviewStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel> | $Enums.ReviewStatus
+export type EnumBloodPressureCategoryNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BloodPressureCategory | Prisma.EnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBloodPressureCategoryNullableWithAggregatesFilter<$PrismaModel> | $Enums.BloodPressureCategory | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel>
 }
 
-export type DateTimeNullableFilter<$PrismaModel = never> = {
-  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
-  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
-  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
-  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+export type EnumCholesterolLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CholesterolLevel | Prisma.EnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCholesterolLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.CholesterolLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCholesterolLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCholesterolLevelNullableFilter<$PrismaModel>
+}
+
+export type EnumSleepQualityNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SleepQuality | Prisma.EnumSleepQualityFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSleepQualityNullableWithAggregatesFilter<$PrismaModel> | $Enums.SleepQuality | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSleepQualityNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSleepQualityNullableFilter<$PrismaModel>
+}
+
+export type EnumActivityLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivityLevel | Prisma.EnumActivityLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumActivityLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.ActivityLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumActivityLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumActivityLevelNullableFilter<$PrismaModel>
 }
 
 export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -237,6 +307,34 @@ export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type EnumMedicationAdherenceNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MedicationAdherence | Prisma.EnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMedicationAdherenceNullableWithAggregatesFilter<$PrismaModel> | $Enums.MedicationAdherence | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMedicationAdherenceNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMedicationAdherenceNullableFilter<$PrismaModel>
+}
+
+export type EnumReviewStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReviewStatus | Prisma.EnumReviewStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReviewStatus[] | Prisma.ListEnumReviewStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ReviewStatus[] | Prisma.ListEnumReviewStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel> | $Enums.ReviewStatus
+}
+
+export type DateTimeNullableFilter<$PrismaModel = never> = {
+  equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
+  in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  notIn?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
+  lt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  lte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
 export type EnumReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -409,6 +507,60 @@ export type NestedIntNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
+export type NestedBoolNullableFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
+}
+
+export type NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BloodPressureCategory | Prisma.EnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel> | $Enums.BloodPressureCategory | null
+}
+
+export type NestedEnumCholesterolLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.CholesterolLevel | Prisma.EnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCholesterolLevelNullableFilter<$PrismaModel> | $Enums.CholesterolLevel | null
+}
+
+export type NestedEnumSleepQualityNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.SleepQuality | Prisma.EnumSleepQualityFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSleepQualityNullableFilter<$PrismaModel> | $Enums.SleepQuality | null
+}
+
+export type NestedEnumActivityLevelNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivityLevel | Prisma.EnumActivityLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumActivityLevelNullableFilter<$PrismaModel> | $Enums.ActivityLevel | null
+}
+
+export type NestedStringNullableFilter<$PrismaModel = never> = {
+  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
+}
+
+export type NestedEnumMedicationAdherenceNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MedicationAdherence | Prisma.EnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMedicationAdherenceNullableFilter<$PrismaModel> | $Enums.MedicationAdherence | null
+}
+
 export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
@@ -441,7 +593,55 @@ export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
-export type NestedStringNullableFilter<$PrismaModel = never> = {
+export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumBloodPressureCategoryNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BloodPressureCategory | Prisma.EnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BloodPressureCategory[] | Prisma.ListEnumBloodPressureCategoryFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBloodPressureCategoryNullableWithAggregatesFilter<$PrismaModel> | $Enums.BloodPressureCategory | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBloodPressureCategoryNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumCholesterolLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CholesterolLevel | Prisma.EnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.CholesterolLevel[] | Prisma.ListEnumCholesterolLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumCholesterolLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.CholesterolLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCholesterolLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCholesterolLevelNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumSleepQualityNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SleepQuality | Prisma.EnumSleepQualityFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SleepQuality[] | Prisma.ListEnumSleepQualityFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSleepQualityNullableWithAggregatesFilter<$PrismaModel> | $Enums.SleepQuality | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSleepQualityNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSleepQualityNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumActivityLevelNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ActivityLevel | Prisma.EnumActivityLevelFieldRefInput<$PrismaModel> | null
+  in?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.ActivityLevel[] | Prisma.ListEnumActivityLevelFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumActivityLevelNullableWithAggregatesFilter<$PrismaModel> | $Enums.ActivityLevel | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumActivityLevelNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumActivityLevelNullableFilter<$PrismaModel>
+}
+
+export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
   notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
@@ -452,7 +652,20 @@ export type NestedStringNullableFilter<$PrismaModel = never> = {
   contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
   startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
   endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
+  not?: Prisma.NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumMedicationAdherenceNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MedicationAdherence | Prisma.EnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MedicationAdherence[] | Prisma.ListEnumMedicationAdherenceFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMedicationAdherenceNullableWithAggregatesFilter<$PrismaModel> | $Enums.MedicationAdherence | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMedicationAdherenceNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMedicationAdherenceNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumReviewStatusFilter<$PrismaModel = never> = {
@@ -471,23 +684,6 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   gt?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   gte?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-}
-
-export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  notIn?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  lt?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  lte?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  gt?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  gte?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  contains?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  startsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  endsWith?: string | Prisma.StringFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
-  _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
-  _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel = never> = {

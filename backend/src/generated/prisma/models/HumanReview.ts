@@ -585,10 +585,6 @@ export type HumanReviewUncheckedUpdateManyWithoutPatientNestedInput = {
   deleteMany?: Prisma.HumanReviewScalarWhereInput | Prisma.HumanReviewScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type EnumReviewStatusFieldUpdateOperationsInput = {
   set?: $Enums.ReviewStatus
 }

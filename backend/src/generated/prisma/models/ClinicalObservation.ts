@@ -33,6 +33,7 @@ export type ClinicalObservationAvgAggregateOutputType = {
   spo2: number | null
   temperature: number | null
   glucose: number | null
+  painLevel: number | null
 }
 
 export type ClinicalObservationSumAggregateOutputType = {
@@ -42,6 +43,7 @@ export type ClinicalObservationSumAggregateOutputType = {
   spo2: number | null
   temperature: number | null
   glucose: number | null
+  painLevel: number | null
 }
 
 export type ClinicalObservationMinAggregateOutputType = {
@@ -53,6 +55,19 @@ export type ClinicalObservationMinAggregateOutputType = {
   spo2: number | null
   temperature: number | null
   glucose: number | null
+  fever: boolean | null
+  cough: boolean | null
+  fatigue: boolean | null
+  difficultyBreathing: boolean | null
+  bloodPressureCategory: $Enums.BloodPressureCategory | null
+  cholesterolLevel: $Enums.CholesterolLevel | null
+  painLevel: number | null
+  sleepQuality: $Enums.SleepQuality | null
+  activityLevel: $Enums.ActivityLevel | null
+  medicationName: string | null
+  medicationAdherence: $Enums.MedicationAdherence | null
+  additionalSymptoms: string | null
+  clinicalNotes: string | null
   source: string | null
   recordedAt: Date | null
   createdAt: Date | null
@@ -67,6 +82,19 @@ export type ClinicalObservationMaxAggregateOutputType = {
   spo2: number | null
   temperature: number | null
   glucose: number | null
+  fever: boolean | null
+  cough: boolean | null
+  fatigue: boolean | null
+  difficultyBreathing: boolean | null
+  bloodPressureCategory: $Enums.BloodPressureCategory | null
+  cholesterolLevel: $Enums.CholesterolLevel | null
+  painLevel: number | null
+  sleepQuality: $Enums.SleepQuality | null
+  activityLevel: $Enums.ActivityLevel | null
+  medicationName: string | null
+  medicationAdherence: $Enums.MedicationAdherence | null
+  additionalSymptoms: string | null
+  clinicalNotes: string | null
   source: string | null
   recordedAt: Date | null
   createdAt: Date | null
@@ -81,6 +109,19 @@ export type ClinicalObservationCountAggregateOutputType = {
   spo2: number
   temperature: number
   glucose: number
+  fever: number
+  cough: number
+  fatigue: number
+  difficultyBreathing: number
+  bloodPressureCategory: number
+  cholesterolLevel: number
+  painLevel: number
+  sleepQuality: number
+  activityLevel: number
+  medicationName: number
+  medicationAdherence: number
+  additionalSymptoms: number
+  clinicalNotes: number
   source: number
   recordedAt: number
   createdAt: number
@@ -95,6 +136,7 @@ export type ClinicalObservationAvgAggregateInputType = {
   spo2?: true
   temperature?: true
   glucose?: true
+  painLevel?: true
 }
 
 export type ClinicalObservationSumAggregateInputType = {
@@ -104,6 +146,7 @@ export type ClinicalObservationSumAggregateInputType = {
   spo2?: true
   temperature?: true
   glucose?: true
+  painLevel?: true
 }
 
 export type ClinicalObservationMinAggregateInputType = {
@@ -115,6 +158,19 @@ export type ClinicalObservationMinAggregateInputType = {
   spo2?: true
   temperature?: true
   glucose?: true
+  fever?: true
+  cough?: true
+  fatigue?: true
+  difficultyBreathing?: true
+  bloodPressureCategory?: true
+  cholesterolLevel?: true
+  painLevel?: true
+  sleepQuality?: true
+  activityLevel?: true
+  medicationName?: true
+  medicationAdherence?: true
+  additionalSymptoms?: true
+  clinicalNotes?: true
   source?: true
   recordedAt?: true
   createdAt?: true
@@ -129,6 +185,19 @@ export type ClinicalObservationMaxAggregateInputType = {
   spo2?: true
   temperature?: true
   glucose?: true
+  fever?: true
+  cough?: true
+  fatigue?: true
+  difficultyBreathing?: true
+  bloodPressureCategory?: true
+  cholesterolLevel?: true
+  painLevel?: true
+  sleepQuality?: true
+  activityLevel?: true
+  medicationName?: true
+  medicationAdherence?: true
+  additionalSymptoms?: true
+  clinicalNotes?: true
   source?: true
   recordedAt?: true
   createdAt?: true
@@ -143,6 +212,19 @@ export type ClinicalObservationCountAggregateInputType = {
   spo2?: true
   temperature?: true
   glucose?: true
+  fever?: true
+  cough?: true
+  fatigue?: true
+  difficultyBreathing?: true
+  bloodPressureCategory?: true
+  cholesterolLevel?: true
+  painLevel?: true
+  sleepQuality?: true
+  activityLevel?: true
+  medicationName?: true
+  medicationAdherence?: true
+  additionalSymptoms?: true
+  clinicalNotes?: true
   source?: true
   recordedAt?: true
   createdAt?: true
@@ -244,6 +326,19 @@ export type ClinicalObservationGroupByOutputType = {
   spo2: number | null
   temperature: number | null
   glucose: number | null
+  fever: boolean | null
+  cough: boolean | null
+  fatigue: boolean | null
+  difficultyBreathing: boolean | null
+  bloodPressureCategory: $Enums.BloodPressureCategory | null
+  cholesterolLevel: $Enums.CholesterolLevel | null
+  painLevel: number | null
+  sleepQuality: $Enums.SleepQuality | null
+  activityLevel: $Enums.ActivityLevel | null
+  medicationName: string | null
+  medicationAdherence: $Enums.MedicationAdherence | null
+  additionalSymptoms: string | null
+  clinicalNotes: string | null
   source: string
   recordedAt: Date
   createdAt: Date
@@ -281,6 +376,19 @@ export type ClinicalObservationWhereInput = {
   spo2?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
   temperature?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
   glucose?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
+  fever?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  cough?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  fatigue?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  difficultyBreathing?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  bloodPressureCategory?: Prisma.EnumBloodPressureCategoryNullableFilter<"ClinicalObservation"> | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.EnumCholesterolLevelNullableFilter<"ClinicalObservation"> | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.IntNullableFilter<"ClinicalObservation"> | number | null
+  sleepQuality?: Prisma.EnumSleepQualityNullableFilter<"ClinicalObservation"> | $Enums.SleepQuality | null
+  activityLevel?: Prisma.EnumActivityLevelNullableFilter<"ClinicalObservation"> | $Enums.ActivityLevel | null
+  medicationName?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
+  medicationAdherence?: Prisma.EnumMedicationAdherenceNullableFilter<"ClinicalObservation"> | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
+  clinicalNotes?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
   source?: Prisma.StringFilter<"ClinicalObservation"> | string
   recordedAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
@@ -296,6 +404,19 @@ export type ClinicalObservationOrderByWithRelationInput = {
   spo2?: Prisma.SortOrderInput | Prisma.SortOrder
   temperature?: Prisma.SortOrderInput | Prisma.SortOrder
   glucose?: Prisma.SortOrderInput | Prisma.SortOrder
+  fever?: Prisma.SortOrderInput | Prisma.SortOrder
+  cough?: Prisma.SortOrderInput | Prisma.SortOrder
+  fatigue?: Prisma.SortOrderInput | Prisma.SortOrder
+  difficultyBreathing?: Prisma.SortOrderInput | Prisma.SortOrder
+  bloodPressureCategory?: Prisma.SortOrderInput | Prisma.SortOrder
+  cholesterolLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  painLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  sleepQuality?: Prisma.SortOrderInput | Prisma.SortOrder
+  activityLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  medicationName?: Prisma.SortOrderInput | Prisma.SortOrder
+  medicationAdherence?: Prisma.SortOrderInput | Prisma.SortOrder
+  additionalSymptoms?: Prisma.SortOrderInput | Prisma.SortOrder
+  clinicalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -314,6 +435,19 @@ export type ClinicalObservationWhereUniqueInput = Prisma.AtLeast<{
   spo2?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
   temperature?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
   glucose?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
+  fever?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  cough?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  fatigue?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  difficultyBreathing?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  bloodPressureCategory?: Prisma.EnumBloodPressureCategoryNullableFilter<"ClinicalObservation"> | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.EnumCholesterolLevelNullableFilter<"ClinicalObservation"> | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.IntNullableFilter<"ClinicalObservation"> | number | null
+  sleepQuality?: Prisma.EnumSleepQualityNullableFilter<"ClinicalObservation"> | $Enums.SleepQuality | null
+  activityLevel?: Prisma.EnumActivityLevelNullableFilter<"ClinicalObservation"> | $Enums.ActivityLevel | null
+  medicationName?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
+  medicationAdherence?: Prisma.EnumMedicationAdherenceNullableFilter<"ClinicalObservation"> | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
+  clinicalNotes?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
   source?: Prisma.StringFilter<"ClinicalObservation"> | string
   recordedAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
@@ -329,6 +463,19 @@ export type ClinicalObservationOrderByWithAggregationInput = {
   spo2?: Prisma.SortOrderInput | Prisma.SortOrder
   temperature?: Prisma.SortOrderInput | Prisma.SortOrder
   glucose?: Prisma.SortOrderInput | Prisma.SortOrder
+  fever?: Prisma.SortOrderInput | Prisma.SortOrder
+  cough?: Prisma.SortOrderInput | Prisma.SortOrder
+  fatigue?: Prisma.SortOrderInput | Prisma.SortOrder
+  difficultyBreathing?: Prisma.SortOrderInput | Prisma.SortOrder
+  bloodPressureCategory?: Prisma.SortOrderInput | Prisma.SortOrder
+  cholesterolLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  painLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  sleepQuality?: Prisma.SortOrderInput | Prisma.SortOrder
+  activityLevel?: Prisma.SortOrderInput | Prisma.SortOrder
+  medicationName?: Prisma.SortOrderInput | Prisma.SortOrder
+  medicationAdherence?: Prisma.SortOrderInput | Prisma.SortOrder
+  additionalSymptoms?: Prisma.SortOrderInput | Prisma.SortOrder
+  clinicalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -351,6 +498,19 @@ export type ClinicalObservationScalarWhereWithAggregatesInput = {
   spo2?: Prisma.FloatNullableWithAggregatesFilter<"ClinicalObservation"> | number | null
   temperature?: Prisma.FloatNullableWithAggregatesFilter<"ClinicalObservation"> | number | null
   glucose?: Prisma.FloatNullableWithAggregatesFilter<"ClinicalObservation"> | number | null
+  fever?: Prisma.BoolNullableWithAggregatesFilter<"ClinicalObservation"> | boolean | null
+  cough?: Prisma.BoolNullableWithAggregatesFilter<"ClinicalObservation"> | boolean | null
+  fatigue?: Prisma.BoolNullableWithAggregatesFilter<"ClinicalObservation"> | boolean | null
+  difficultyBreathing?: Prisma.BoolNullableWithAggregatesFilter<"ClinicalObservation"> | boolean | null
+  bloodPressureCategory?: Prisma.EnumBloodPressureCategoryNullableWithAggregatesFilter<"ClinicalObservation"> | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.EnumCholesterolLevelNullableWithAggregatesFilter<"ClinicalObservation"> | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.IntNullableWithAggregatesFilter<"ClinicalObservation"> | number | null
+  sleepQuality?: Prisma.EnumSleepQualityNullableWithAggregatesFilter<"ClinicalObservation"> | $Enums.SleepQuality | null
+  activityLevel?: Prisma.EnumActivityLevelNullableWithAggregatesFilter<"ClinicalObservation"> | $Enums.ActivityLevel | null
+  medicationName?: Prisma.StringNullableWithAggregatesFilter<"ClinicalObservation"> | string | null
+  medicationAdherence?: Prisma.EnumMedicationAdherenceNullableWithAggregatesFilter<"ClinicalObservation"> | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.StringNullableWithAggregatesFilter<"ClinicalObservation"> | string | null
+  clinicalNotes?: Prisma.StringNullableWithAggregatesFilter<"ClinicalObservation"> | string | null
   source?: Prisma.StringWithAggregatesFilter<"ClinicalObservation"> | string
   recordedAt?: Prisma.DateTimeWithAggregatesFilter<"ClinicalObservation"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClinicalObservation"> | Date | string
@@ -364,6 +524,19 @@ export type ClinicalObservationCreateInput = {
   spo2?: number | null
   temperature?: number | null
   glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
@@ -379,6 +552,19 @@ export type ClinicalObservationUncheckedCreateInput = {
   spo2?: number | null
   temperature?: number | null
   glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
@@ -392,6 +578,19 @@ export type ClinicalObservationUpdateInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -407,6 +606,19 @@ export type ClinicalObservationUncheckedUpdateInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -421,6 +633,19 @@ export type ClinicalObservationCreateManyInput = {
   spo2?: number | null
   temperature?: number | null
   glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
@@ -434,6 +659,19 @@ export type ClinicalObservationUpdateManyMutationInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -448,6 +686,19 @@ export type ClinicalObservationUncheckedUpdateManyInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -472,6 +723,19 @@ export type ClinicalObservationCountOrderByAggregateInput = {
   spo2?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   glucose?: Prisma.SortOrder
+  fever?: Prisma.SortOrder
+  cough?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  difficultyBreathing?: Prisma.SortOrder
+  bloodPressureCategory?: Prisma.SortOrder
+  cholesterolLevel?: Prisma.SortOrder
+  painLevel?: Prisma.SortOrder
+  sleepQuality?: Prisma.SortOrder
+  activityLevel?: Prisma.SortOrder
+  medicationName?: Prisma.SortOrder
+  medicationAdherence?: Prisma.SortOrder
+  additionalSymptoms?: Prisma.SortOrder
+  clinicalNotes?: Prisma.SortOrder
   source?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -484,6 +748,7 @@ export type ClinicalObservationAvgOrderByAggregateInput = {
   spo2?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   glucose?: Prisma.SortOrder
+  painLevel?: Prisma.SortOrder
 }
 
 export type ClinicalObservationMaxOrderByAggregateInput = {
@@ -495,6 +760,19 @@ export type ClinicalObservationMaxOrderByAggregateInput = {
   spo2?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   glucose?: Prisma.SortOrder
+  fever?: Prisma.SortOrder
+  cough?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  difficultyBreathing?: Prisma.SortOrder
+  bloodPressureCategory?: Prisma.SortOrder
+  cholesterolLevel?: Prisma.SortOrder
+  painLevel?: Prisma.SortOrder
+  sleepQuality?: Prisma.SortOrder
+  activityLevel?: Prisma.SortOrder
+  medicationName?: Prisma.SortOrder
+  medicationAdherence?: Prisma.SortOrder
+  additionalSymptoms?: Prisma.SortOrder
+  clinicalNotes?: Prisma.SortOrder
   source?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -509,6 +787,19 @@ export type ClinicalObservationMinOrderByAggregateInput = {
   spo2?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   glucose?: Prisma.SortOrder
+  fever?: Prisma.SortOrder
+  cough?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  difficultyBreathing?: Prisma.SortOrder
+  bloodPressureCategory?: Prisma.SortOrder
+  cholesterolLevel?: Prisma.SortOrder
+  painLevel?: Prisma.SortOrder
+  sleepQuality?: Prisma.SortOrder
+  activityLevel?: Prisma.SortOrder
+  medicationName?: Prisma.SortOrder
+  medicationAdherence?: Prisma.SortOrder
+  additionalSymptoms?: Prisma.SortOrder
+  clinicalNotes?: Prisma.SortOrder
   source?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -521,6 +812,7 @@ export type ClinicalObservationSumOrderByAggregateInput = {
   spo2?: Prisma.SortOrder
   temperature?: Prisma.SortOrder
   glucose?: Prisma.SortOrder
+  painLevel?: Prisma.SortOrder
 }
 
 export type ClinicalObservationCreateNestedManyWithoutPatientInput = {
@@ -581,6 +873,34 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
+}
+
+export type NullableEnumBloodPressureCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.BloodPressureCategory | null
+}
+
+export type NullableEnumCholesterolLevelFieldUpdateOperationsInput = {
+  set?: $Enums.CholesterolLevel | null
+}
+
+export type NullableEnumSleepQualityFieldUpdateOperationsInput = {
+  set?: $Enums.SleepQuality | null
+}
+
+export type NullableEnumActivityLevelFieldUpdateOperationsInput = {
+  set?: $Enums.ActivityLevel | null
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type NullableEnumMedicationAdherenceFieldUpdateOperationsInput = {
+  set?: $Enums.MedicationAdherence | null
+}
+
 export type ClinicalObservationCreateWithoutPatientInput = {
   id?: string
   heartRate?: number | null
@@ -589,6 +909,19 @@ export type ClinicalObservationCreateWithoutPatientInput = {
   spo2?: number | null
   temperature?: number | null
   glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
@@ -602,6 +935,19 @@ export type ClinicalObservationUncheckedCreateWithoutPatientInput = {
   spo2?: number | null
   temperature?: number | null
   glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
@@ -645,6 +991,19 @@ export type ClinicalObservationScalarWhereInput = {
   spo2?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
   temperature?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
   glucose?: Prisma.FloatNullableFilter<"ClinicalObservation"> | number | null
+  fever?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  cough?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  fatigue?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  difficultyBreathing?: Prisma.BoolNullableFilter<"ClinicalObservation"> | boolean | null
+  bloodPressureCategory?: Prisma.EnumBloodPressureCategoryNullableFilter<"ClinicalObservation"> | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.EnumCholesterolLevelNullableFilter<"ClinicalObservation"> | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.IntNullableFilter<"ClinicalObservation"> | number | null
+  sleepQuality?: Prisma.EnumSleepQualityNullableFilter<"ClinicalObservation"> | $Enums.SleepQuality | null
+  activityLevel?: Prisma.EnumActivityLevelNullableFilter<"ClinicalObservation"> | $Enums.ActivityLevel | null
+  medicationName?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
+  medicationAdherence?: Prisma.EnumMedicationAdherenceNullableFilter<"ClinicalObservation"> | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
+  clinicalNotes?: Prisma.StringNullableFilter<"ClinicalObservation"> | string | null
   source?: Prisma.StringFilter<"ClinicalObservation"> | string
   recordedAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
@@ -658,6 +1017,19 @@ export type ClinicalObservationCreateManyPatientInput = {
   spo2?: number | null
   temperature?: number | null
   glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
@@ -671,6 +1043,19 @@ export type ClinicalObservationUpdateWithoutPatientInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -684,6 +1069,19 @@ export type ClinicalObservationUncheckedUpdateWithoutPatientInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -697,6 +1095,19 @@ export type ClinicalObservationUncheckedUpdateManyWithoutPatientInput = {
   spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -713,6 +1124,19 @@ export type ClinicalObservationSelect<ExtArgs extends runtime.Types.Extensions.I
   spo2?: boolean
   temperature?: boolean
   glucose?: boolean
+  fever?: boolean
+  cough?: boolean
+  fatigue?: boolean
+  difficultyBreathing?: boolean
+  bloodPressureCategory?: boolean
+  cholesterolLevel?: boolean
+  painLevel?: boolean
+  sleepQuality?: boolean
+  activityLevel?: boolean
+  medicationName?: boolean
+  medicationAdherence?: boolean
+  additionalSymptoms?: boolean
+  clinicalNotes?: boolean
   source?: boolean
   recordedAt?: boolean
   createdAt?: boolean
@@ -728,6 +1152,19 @@ export type ClinicalObservationSelectCreateManyAndReturn<ExtArgs extends runtime
   spo2?: boolean
   temperature?: boolean
   glucose?: boolean
+  fever?: boolean
+  cough?: boolean
+  fatigue?: boolean
+  difficultyBreathing?: boolean
+  bloodPressureCategory?: boolean
+  cholesterolLevel?: boolean
+  painLevel?: boolean
+  sleepQuality?: boolean
+  activityLevel?: boolean
+  medicationName?: boolean
+  medicationAdherence?: boolean
+  additionalSymptoms?: boolean
+  clinicalNotes?: boolean
   source?: boolean
   recordedAt?: boolean
   createdAt?: boolean
@@ -743,6 +1180,19 @@ export type ClinicalObservationSelectUpdateManyAndReturn<ExtArgs extends runtime
   spo2?: boolean
   temperature?: boolean
   glucose?: boolean
+  fever?: boolean
+  cough?: boolean
+  fatigue?: boolean
+  difficultyBreathing?: boolean
+  bloodPressureCategory?: boolean
+  cholesterolLevel?: boolean
+  painLevel?: boolean
+  sleepQuality?: boolean
+  activityLevel?: boolean
+  medicationName?: boolean
+  medicationAdherence?: boolean
+  additionalSymptoms?: boolean
+  clinicalNotes?: boolean
   source?: boolean
   recordedAt?: boolean
   createdAt?: boolean
@@ -758,12 +1208,25 @@ export type ClinicalObservationSelectScalar = {
   spo2?: boolean
   temperature?: boolean
   glucose?: boolean
+  fever?: boolean
+  cough?: boolean
+  fatigue?: boolean
+  difficultyBreathing?: boolean
+  bloodPressureCategory?: boolean
+  cholesterolLevel?: boolean
+  painLevel?: boolean
+  sleepQuality?: boolean
+  activityLevel?: boolean
+  medicationName?: boolean
+  medicationAdherence?: boolean
+  additionalSymptoms?: boolean
+  clinicalNotes?: boolean
   source?: boolean
   recordedAt?: boolean
   createdAt?: boolean
 }
 
-export type ClinicalObservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "heartRate" | "systolicBP" | "diastolicBP" | "spo2" | "temperature" | "glucose" | "source" | "recordedAt" | "createdAt", ExtArgs["result"]["clinicalObservation"]>
+export type ClinicalObservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "heartRate" | "systolicBP" | "diastolicBP" | "spo2" | "temperature" | "glucose" | "fever" | "cough" | "fatigue" | "difficultyBreathing" | "bloodPressureCategory" | "cholesterolLevel" | "painLevel" | "sleepQuality" | "activityLevel" | "medicationName" | "medicationAdherence" | "additionalSymptoms" | "clinicalNotes" | "source" | "recordedAt" | "createdAt", ExtArgs["result"]["clinicalObservation"]>
 export type ClinicalObservationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
 }
@@ -788,6 +1251,19 @@ export type $ClinicalObservationPayload<ExtArgs extends runtime.Types.Extensions
     spo2: number | null
     temperature: number | null
     glucose: number | null
+    fever: boolean | null
+    cough: boolean | null
+    fatigue: boolean | null
+    difficultyBreathing: boolean | null
+    bloodPressureCategory: $Enums.BloodPressureCategory | null
+    cholesterolLevel: $Enums.CholesterolLevel | null
+    painLevel: number | null
+    sleepQuality: $Enums.SleepQuality | null
+    activityLevel: $Enums.ActivityLevel | null
+    medicationName: string | null
+    medicationAdherence: $Enums.MedicationAdherence | null
+    additionalSymptoms: string | null
+    clinicalNotes: string | null
     source: string
     recordedAt: Date
     createdAt: Date
@@ -1223,6 +1699,19 @@ export interface ClinicalObservationFieldRefs {
   readonly spo2: Prisma.FieldRef<"ClinicalObservation", 'Float'>
   readonly temperature: Prisma.FieldRef<"ClinicalObservation", 'Float'>
   readonly glucose: Prisma.FieldRef<"ClinicalObservation", 'Float'>
+  readonly fever: Prisma.FieldRef<"ClinicalObservation", 'Boolean'>
+  readonly cough: Prisma.FieldRef<"ClinicalObservation", 'Boolean'>
+  readonly fatigue: Prisma.FieldRef<"ClinicalObservation", 'Boolean'>
+  readonly difficultyBreathing: Prisma.FieldRef<"ClinicalObservation", 'Boolean'>
+  readonly bloodPressureCategory: Prisma.FieldRef<"ClinicalObservation", 'BloodPressureCategory'>
+  readonly cholesterolLevel: Prisma.FieldRef<"ClinicalObservation", 'CholesterolLevel'>
+  readonly painLevel: Prisma.FieldRef<"ClinicalObservation", 'Int'>
+  readonly sleepQuality: Prisma.FieldRef<"ClinicalObservation", 'SleepQuality'>
+  readonly activityLevel: Prisma.FieldRef<"ClinicalObservation", 'ActivityLevel'>
+  readonly medicationName: Prisma.FieldRef<"ClinicalObservation", 'String'>
+  readonly medicationAdherence: Prisma.FieldRef<"ClinicalObservation", 'MedicationAdherence'>
+  readonly additionalSymptoms: Prisma.FieldRef<"ClinicalObservation", 'String'>
+  readonly clinicalNotes: Prisma.FieldRef<"ClinicalObservation", 'String'>
   readonly source: Prisma.FieldRef<"ClinicalObservation", 'String'>
   readonly recordedAt: Prisma.FieldRef<"ClinicalObservation", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ClinicalObservation", 'DateTime'>

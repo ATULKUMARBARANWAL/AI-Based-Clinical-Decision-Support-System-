@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Patient: 'Patient',
+  PatientAssignment: 'PatientAssignment',
   ClinicalObservation: 'ClinicalObservation',
   HumanReview: 'HumanReview'
 } as const
@@ -100,6 +101,16 @@ export const PatientScalarFieldEnum = {
 export type PatientScalarFieldEnum = (typeof PatientScalarFieldEnum)[keyof typeof PatientScalarFieldEnum]
 
 
+export const PatientAssignmentScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  patientId: 'patientId',
+  createdAt: 'createdAt'
+} as const
+
+export type PatientAssignmentScalarFieldEnum = (typeof PatientAssignmentScalarFieldEnum)[keyof typeof PatientAssignmentScalarFieldEnum]
+
+
 export const ClinicalObservationScalarFieldEnum = {
   id: 'id',
   patientId: 'patientId',
@@ -109,6 +120,19 @@ export const ClinicalObservationScalarFieldEnum = {
   spo2: 'spo2',
   temperature: 'temperature',
   glucose: 'glucose',
+  fever: 'fever',
+  cough: 'cough',
+  fatigue: 'fatigue',
+  difficultyBreathing: 'difficultyBreathing',
+  bloodPressureCategory: 'bloodPressureCategory',
+  cholesterolLevel: 'cholesterolLevel',
+  painLevel: 'painLevel',
+  sleepQuality: 'sleepQuality',
+  activityLevel: 'activityLevel',
+  medicationName: 'medicationName',
+  medicationAdherence: 'medicationAdherence',
+  additionalSymptoms: 'additionalSymptoms',
+  clinicalNotes: 'clinicalNotes',
   source: 'source',
   recordedAt: 'recordedAt',
   createdAt: 'createdAt'

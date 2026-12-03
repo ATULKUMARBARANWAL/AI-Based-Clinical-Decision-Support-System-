@@ -28,6 +28,11 @@ export type User = Prisma.UserModel
  */
 export type Patient = Prisma.PatientModel
 /**
+ * Model PatientAssignment
+ * 
+ */
+export type PatientAssignment = Prisma.PatientAssignmentModel
+/**
  * Model ClinicalObservation
  * 
  */
