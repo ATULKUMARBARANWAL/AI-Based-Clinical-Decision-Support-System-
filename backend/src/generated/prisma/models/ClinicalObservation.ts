@@ -393,6 +393,7 @@ export type ClinicalObservationWhereInput = {
   recordedAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
+  alerts?: Prisma.AlertListRelationFilter
 }
 
 export type ClinicalObservationOrderByWithRelationInput = {
@@ -421,6 +422,7 @@ export type ClinicalObservationOrderByWithRelationInput = {
   recordedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   patient?: Prisma.PatientOrderByWithRelationInput
+  alerts?: Prisma.AlertOrderByRelationAggregateInput
 }
 
 export type ClinicalObservationWhereUniqueInput = Prisma.AtLeast<{
@@ -452,6 +454,7 @@ export type ClinicalObservationWhereUniqueInput = Prisma.AtLeast<{
   recordedAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
   patient?: Prisma.XOR<Prisma.PatientScalarRelationFilter, Prisma.PatientWhereInput>
+  alerts?: Prisma.AlertListRelationFilter
 }, "id">
 
 export type ClinicalObservationOrderByWithAggregationInput = {
@@ -541,6 +544,7 @@ export type ClinicalObservationCreateInput = {
   recordedAt?: Date | string
   createdAt?: Date | string
   patient: Prisma.PatientCreateNestedOneWithoutObservationsInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutObservationInput
 }
 
 export type ClinicalObservationUncheckedCreateInput = {
@@ -568,6 +572,7 @@ export type ClinicalObservationUncheckedCreateInput = {
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutObservationInput
 }
 
 export type ClinicalObservationUpdateInput = {
@@ -595,6 +600,7 @@ export type ClinicalObservationUpdateInput = {
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   patient?: Prisma.PatientUpdateOneRequiredWithoutObservationsNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutObservationNestedInput
 }
 
 export type ClinicalObservationUncheckedUpdateInput = {
@@ -622,6 +628,7 @@ export type ClinicalObservationUncheckedUpdateInput = {
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutObservationNestedInput
 }
 
 export type ClinicalObservationCreateManyInput = {
@@ -815,6 +822,11 @@ export type ClinicalObservationSumOrderByAggregateInput = {
   painLevel?: Prisma.SortOrder
 }
 
+export type ClinicalObservationNullableScalarRelationFilter = {
+  is?: Prisma.ClinicalObservationWhereInput | null
+  isNot?: Prisma.ClinicalObservationWhereInput | null
+}
+
 export type ClinicalObservationCreateNestedManyWithoutPatientInput = {
   create?: Prisma.XOR<Prisma.ClinicalObservationCreateWithoutPatientInput, Prisma.ClinicalObservationUncheckedCreateWithoutPatientInput> | Prisma.ClinicalObservationCreateWithoutPatientInput[] | Prisma.ClinicalObservationUncheckedCreateWithoutPatientInput[]
   connectOrCreate?: Prisma.ClinicalObservationCreateOrConnectWithoutPatientInput | Prisma.ClinicalObservationCreateOrConnectWithoutPatientInput[]
@@ -901,6 +913,22 @@ export type NullableEnumMedicationAdherenceFieldUpdateOperationsInput = {
   set?: $Enums.MedicationAdherence | null
 }
 
+export type ClinicalObservationCreateNestedOneWithoutAlertsInput = {
+  create?: Prisma.XOR<Prisma.ClinicalObservationCreateWithoutAlertsInput, Prisma.ClinicalObservationUncheckedCreateWithoutAlertsInput>
+  connectOrCreate?: Prisma.ClinicalObservationCreateOrConnectWithoutAlertsInput
+  connect?: Prisma.ClinicalObservationWhereUniqueInput
+}
+
+export type ClinicalObservationUpdateOneWithoutAlertsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClinicalObservationCreateWithoutAlertsInput, Prisma.ClinicalObservationUncheckedCreateWithoutAlertsInput>
+  connectOrCreate?: Prisma.ClinicalObservationCreateOrConnectWithoutAlertsInput
+  upsert?: Prisma.ClinicalObservationUpsertWithoutAlertsInput
+  disconnect?: Prisma.ClinicalObservationWhereInput | boolean
+  delete?: Prisma.ClinicalObservationWhereInput | boolean
+  connect?: Prisma.ClinicalObservationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClinicalObservationUpdateToOneWithWhereWithoutAlertsInput, Prisma.ClinicalObservationUpdateWithoutAlertsInput>, Prisma.ClinicalObservationUncheckedUpdateWithoutAlertsInput>
+}
+
 export type ClinicalObservationCreateWithoutPatientInput = {
   id?: string
   heartRate?: number | null
@@ -925,6 +953,7 @@ export type ClinicalObservationCreateWithoutPatientInput = {
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
+  alerts?: Prisma.AlertCreateNestedManyWithoutObservationInput
 }
 
 export type ClinicalObservationUncheckedCreateWithoutPatientInput = {
@@ -951,6 +980,7 @@ export type ClinicalObservationUncheckedCreateWithoutPatientInput = {
   source?: string
   recordedAt?: Date | string
   createdAt?: Date | string
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutObservationInput
 }
 
 export type ClinicalObservationCreateOrConnectWithoutPatientInput = {
@@ -1009,6 +1039,130 @@ export type ClinicalObservationScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ClinicalObservation"> | Date | string
 }
 
+export type ClinicalObservationCreateWithoutAlertsInput = {
+  id?: string
+  heartRate?: number | null
+  systolicBP?: number | null
+  diastolicBP?: number | null
+  spo2?: number | null
+  temperature?: number | null
+  glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
+  source?: string
+  recordedAt?: Date | string
+  createdAt?: Date | string
+  patient: Prisma.PatientCreateNestedOneWithoutObservationsInput
+}
+
+export type ClinicalObservationUncheckedCreateWithoutAlertsInput = {
+  id?: string
+  patientId: string
+  heartRate?: number | null
+  systolicBP?: number | null
+  diastolicBP?: number | null
+  spo2?: number | null
+  temperature?: number | null
+  glucose?: number | null
+  fever?: boolean | null
+  cough?: boolean | null
+  fatigue?: boolean | null
+  difficultyBreathing?: boolean | null
+  bloodPressureCategory?: $Enums.BloodPressureCategory | null
+  cholesterolLevel?: $Enums.CholesterolLevel | null
+  painLevel?: number | null
+  sleepQuality?: $Enums.SleepQuality | null
+  activityLevel?: $Enums.ActivityLevel | null
+  medicationName?: string | null
+  medicationAdherence?: $Enums.MedicationAdherence | null
+  additionalSymptoms?: string | null
+  clinicalNotes?: string | null
+  source?: string
+  recordedAt?: Date | string
+  createdAt?: Date | string
+}
+
+export type ClinicalObservationCreateOrConnectWithoutAlertsInput = {
+  where: Prisma.ClinicalObservationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClinicalObservationCreateWithoutAlertsInput, Prisma.ClinicalObservationUncheckedCreateWithoutAlertsInput>
+}
+
+export type ClinicalObservationUpsertWithoutAlertsInput = {
+  update: Prisma.XOR<Prisma.ClinicalObservationUpdateWithoutAlertsInput, Prisma.ClinicalObservationUncheckedUpdateWithoutAlertsInput>
+  create: Prisma.XOR<Prisma.ClinicalObservationCreateWithoutAlertsInput, Prisma.ClinicalObservationUncheckedCreateWithoutAlertsInput>
+  where?: Prisma.ClinicalObservationWhereInput
+}
+
+export type ClinicalObservationUpdateToOneWithWhereWithoutAlertsInput = {
+  where?: Prisma.ClinicalObservationWhereInput
+  data: Prisma.XOR<Prisma.ClinicalObservationUpdateWithoutAlertsInput, Prisma.ClinicalObservationUncheckedUpdateWithoutAlertsInput>
+}
+
+export type ClinicalObservationUpdateWithoutAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  systolicBP?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  diastolicBP?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patient?: Prisma.PatientUpdateOneRequiredWithoutObservationsNestedInput
+}
+
+export type ClinicalObservationUncheckedUpdateWithoutAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.StringFieldUpdateOperationsInput | string
+  heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  systolicBP?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  diastolicBP?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  spo2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  glucose?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fever?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  cough?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  fatigue?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  difficultyBreathing?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  bloodPressureCategory?: Prisma.NullableEnumBloodPressureCategoryFieldUpdateOperationsInput | $Enums.BloodPressureCategory | null
+  cholesterolLevel?: Prisma.NullableEnumCholesterolLevelFieldUpdateOperationsInput | $Enums.CholesterolLevel | null
+  painLevel?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sleepQuality?: Prisma.NullableEnumSleepQualityFieldUpdateOperationsInput | $Enums.SleepQuality | null
+  activityLevel?: Prisma.NullableEnumActivityLevelFieldUpdateOperationsInput | $Enums.ActivityLevel | null
+  medicationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medicationAdherence?: Prisma.NullableEnumMedicationAdherenceFieldUpdateOperationsInput | $Enums.MedicationAdherence | null
+  additionalSymptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clinicalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.StringFieldUpdateOperationsInput | string
+  recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ClinicalObservationCreateManyPatientInput = {
   id?: string
   heartRate?: number | null
@@ -1059,6 +1213,7 @@ export type ClinicalObservationUpdateWithoutPatientInput = {
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  alerts?: Prisma.AlertUpdateManyWithoutObservationNestedInput
 }
 
 export type ClinicalObservationUncheckedUpdateWithoutPatientInput = {
@@ -1085,6 +1240,7 @@ export type ClinicalObservationUncheckedUpdateWithoutPatientInput = {
   source?: Prisma.StringFieldUpdateOperationsInput | string
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutObservationNestedInput
 }
 
 export type ClinicalObservationUncheckedUpdateManyWithoutPatientInput = {
@@ -1114,6 +1270,35 @@ export type ClinicalObservationUncheckedUpdateManyWithoutPatientInput = {
 }
 
 
+/**
+ * Count Type ClinicalObservationCountOutputType
+ */
+
+export type ClinicalObservationCountOutputType = {
+  alerts: number
+}
+
+export type ClinicalObservationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  alerts?: boolean | ClinicalObservationCountOutputTypeCountAlertsArgs
+}
+
+/**
+ * ClinicalObservationCountOutputType without action
+ */
+export type ClinicalObservationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClinicalObservationCountOutputType
+   */
+  select?: Prisma.ClinicalObservationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ClinicalObservationCountOutputType without action
+ */
+export type ClinicalObservationCountOutputTypeCountAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AlertWhereInput
+}
+
 
 export type ClinicalObservationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1141,6 +1326,8 @@ export type ClinicalObservationSelect<ExtArgs extends runtime.Types.Extensions.I
   recordedAt?: boolean
   createdAt?: boolean
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
+  alerts?: boolean | Prisma.ClinicalObservation$alertsArgs<ExtArgs>
+  _count?: boolean | Prisma.ClinicalObservationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clinicalObservation"]>
 
 export type ClinicalObservationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1229,6 +1416,8 @@ export type ClinicalObservationSelectScalar = {
 export type ClinicalObservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "patientId" | "heartRate" | "systolicBP" | "diastolicBP" | "spo2" | "temperature" | "glucose" | "fever" | "cough" | "fatigue" | "difficultyBreathing" | "bloodPressureCategory" | "cholesterolLevel" | "painLevel" | "sleepQuality" | "activityLevel" | "medicationName" | "medicationAdherence" | "additionalSymptoms" | "clinicalNotes" | "source" | "recordedAt" | "createdAt", ExtArgs["result"]["clinicalObservation"]>
 export type ClinicalObservationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
+  alerts?: boolean | Prisma.ClinicalObservation$alertsArgs<ExtArgs>
+  _count?: boolean | Prisma.ClinicalObservationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClinicalObservationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   patient?: boolean | Prisma.PatientDefaultArgs<ExtArgs>
@@ -1241,6 +1430,7 @@ export type $ClinicalObservationPayload<ExtArgs extends runtime.Types.Extensions
   name: "ClinicalObservation"
   objects: {
     patient: Prisma.$PatientPayload<ExtArgs>
+    alerts: Prisma.$AlertPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1662,6 +1852,7 @@ readonly fields: ClinicalObservationFieldRefs;
 export interface Prisma__ClinicalObservationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   patient<T extends Prisma.PatientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatientDefaultArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  alerts<T extends Prisma.ClinicalObservation$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClinicalObservation$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2113,6 +2304,30 @@ export type ClinicalObservationDeleteManyArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many ClinicalObservations to delete.
    */
   limit?: number
+}
+
+/**
+ * ClinicalObservation.alerts
+ */
+export type ClinicalObservation$alertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Alert
+   */
+  select?: Prisma.AlertSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Alert
+   */
+  omit?: Prisma.AlertOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AlertInclude<ExtArgs> | null
+  where?: Prisma.AlertWhereInput
+  orderBy?: Prisma.AlertOrderByWithRelationInput | Prisma.AlertOrderByWithRelationInput[]
+  cursor?: Prisma.AlertWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AlertScalarFieldEnum | Prisma.AlertScalarFieldEnum[]
 }
 
 /**

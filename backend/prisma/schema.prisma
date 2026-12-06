@@ -29,7 +29,8 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  assignments PatientAssignment[]
+  assignments   PatientAssignment[]
+  assignedAlerts Alert[] @relation("AssignedDoctorAlerts")
 
   @@index([role])
 }
@@ -46,9 +47,11 @@ model Patient {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  observations ClinicalObservation[]
-  reviews      HumanReview[]
-  assignments  PatientAssignment[]
+  observations   ClinicalObservation[]
+  reviews        HumanReview[]
+  assignments    PatientAssignment[]
+  monitoringPlans MonitoringPlan[]
+  alerts         Alert[]
 }
 
 // ==========================================
@@ -56,7 +59,7 @@ model Patient {
 // ==========================================
 
 model PatientAssignment {
-  id        String @id @default(uuid())
+  id String @id @default(uuid())
 
   doctorId  String
   patientId String
@@ -150,9 +153,12 @@ model ClinicalObservation {
   recordedAt DateTime @default(now())
   createdAt  DateTime @default(now())
 
+  // Alert Relation
+  alerts Alert[]
+
   @@index([patientId, recordedAt])
 }
- 
+
 // ==========================================
 // HUMAN REVIEW
 // ==========================================
@@ -179,7 +185,7 @@ model HumanReview {
   escalationRequired Boolean @default(true)
   escalationReason   String?
 
-  clinicianId     String?
+  clinicianId      String?
   clinicianRemarks String?
   reviewedAt       DateTime?
 
@@ -188,5 +194,156 @@ model HumanReview {
 
   @@index([patientId])
   @@index([reviewStatus])
+  @@index([createdAt])
+}
+
+// ==========================================
+// MONITORING PLAN ENUMS
+// ==========================================
+
+enum MonitoringPlanStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum AlertStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+  ESCALATED
+}
+
+// ==========================================
+// MONITORING PLAN
+// ==========================================
+
+model MonitoringPlan {
+  id String @id @default(uuid())
+
+  // Patient Relation
+  patientId String
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Plan Information
+  planName      String
+  clinicalNotes String? @db.Text
+
+  // Monitoring Schedule
+  monitoringFrequency String
+  startDate           DateTime
+  endDate             DateTime?
+  nextReviewDate      DateTime?
+
+  // Heart Rate Thresholds
+  minHeartRate Float?
+  maxHeartRate Float?
+
+  // Blood Pressure Thresholds
+  minSystolicBP  Int?
+  maxSystolicBP  Int?
+  minDiastolicBP Int?
+  maxDiastolicBP Int?
+
+  // SpO2 Threshold
+  minSpo2 Float?
+
+  // Temperature Thresholds
+  minTemperature Float?
+  maxTemperature Float?
+
+  // Glucose Thresholds
+  minGlucose Float?
+  maxGlucose Float?
+
+  // Alert and Escalation
+  alertSeverity             AlertSeverity @default(MEDIUM)
+  escalationRequired        Boolean       @default(true)
+  escalationContact         String?
+  escalationInstructions    String?       @db.Text
+
+  // Care Instructions
+  careInstructions     String?  @db.Text
+  patientNotification  Boolean  @default(false)
+
+  // Approval Information
+  status           MonitoringPlanStatus @default(DRAFT)
+  approvedBy       String?
+  approvedAt       DateTime?
+  clinicianRemarks String? @db.Text
+
+  // Alert Relation
+  alerts Alert[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId])
+  @@index([status])
+  @@index([startDate, endDate])
+}
+
+// ==========================================
+// ALERT MANAGEMENT
+// ==========================================
+
+model Alert {
+  id String @id @default(uuid())
+
+  // Patient Relation
+  patientId String
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  // Observation Relation
+  observationId String?
+  observation   ClinicalObservation? @relation(fields: [observationId], references: [id], onDelete: SetNull)
+
+  // Monitoring Plan Relation
+  monitoringPlanId String?
+  monitoringPlan   MonitoringPlan? @relation(fields: [monitoringPlanId], references: [id], onDelete: SetNull)
+
+  // Assigned Doctor
+  assignedDoctorId String?
+  assignedDoctor   User? @relation("AssignedDoctorAlerts", fields: [assignedDoctorId], references: [id], onDelete: SetNull)
+
+  // Alert Information
+  parameter      String
+  observedValue  Float
+  minimumAllowed Float?
+  maximumAllowed Float?
+  condition      String
+  message        String @db.Text
+
+  // Severity and Status
+  severity AlertSeverity @default(MEDIUM)
+  status   AlertStatus   @default(OPEN)
+
+  // Escalation
+  escalationRequired Boolean @default(false)
+  escalatedAt        DateTime?
+  escalationNotes    String? @db.Text
+
+  // Doctor Review
+  acknowledgedAt  DateTime?
+  resolvedAt      DateTime?
+  resolutionNotes String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId])
+  @@index([observationId])
+  @@index([monitoringPlanId])
+  @@index([assignedDoctorId])
+  @@index([status])
+  @@index([severity])
   @@index([createdAt])
 }

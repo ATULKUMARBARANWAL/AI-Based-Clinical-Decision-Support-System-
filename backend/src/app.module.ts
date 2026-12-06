@@ -10,7 +10,8 @@ import { HumanReviewModule } from './human-review/human-review.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { PatientAssignmentModule } from './patient-assignment/patient-assignment.module.js';
-
+import { MonitoringPlansModule } from './monitoring-plans/monitoring-plans.module.js';
+import { AlertsModule } from './alerts/alerts.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -23,7 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'backend',
     }),
-    PrismaModule,PatientsModule, PredictionModule,ObservationsModule, HumanReviewModule, AuthModule, UsersModule, PatientAssignmentModule,
+    PrismaModule,PatientsModule, PredictionModule,ObservationsModule, HumanReviewModule, AuthModule, UsersModule, PatientAssignmentModule, MonitoringPlansModule, AlertsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

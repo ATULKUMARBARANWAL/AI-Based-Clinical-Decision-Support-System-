@@ -401,7 +401,9 @@ export const ModelName = {
   Patient: 'Patient',
   PatientAssignment: 'PatientAssignment',
   ClinicalObservation: 'ClinicalObservation',
-  HumanReview: 'HumanReview'
+  HumanReview: 'HumanReview',
+  MonitoringPlan: 'MonitoringPlan',
+  Alert: 'Alert'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "patient" | "patientAssignment" | "clinicalObservation" | "humanReview"
+    modelProps: "user" | "patient" | "patientAssignment" | "clinicalObservation" | "humanReview" | "monitoringPlan" | "alert"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -791,6 +793,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MonitoringPlan: {
+      payload: Prisma.$MonitoringPlanPayload<ExtArgs>
+      fields: Prisma.MonitoringPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MonitoringPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MonitoringPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.MonitoringPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MonitoringPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>
+        }
+        findMany: {
+          args: Prisma.MonitoringPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>[]
+        }
+        create: {
+          args: Prisma.MonitoringPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>
+        }
+        createMany: {
+          args: Prisma.MonitoringPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MonitoringPlanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>[]
+        }
+        delete: {
+          args: Prisma.MonitoringPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>
+        }
+        update: {
+          args: Prisma.MonitoringPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.MonitoringPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MonitoringPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MonitoringPlanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>[]
+        }
+        upsert: {
+          args: Prisma.MonitoringPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonitoringPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.MonitoringPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMonitoringPlan>
+        }
+        groupBy: {
+          args: Prisma.MonitoringPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonitoringPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MonitoringPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonitoringPlanCountAggregateOutputType> | number
+        }
+      }
+    }
+    Alert: {
+      payload: Prisma.$AlertPayload<ExtArgs>
+      fields: Prisma.AlertFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AlertFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AlertFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>
+        }
+        findFirst: {
+          args: Prisma.AlertFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AlertFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>
+        }
+        findMany: {
+          args: Prisma.AlertFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>[]
+        }
+        create: {
+          args: Prisma.AlertCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>
+        }
+        createMany: {
+          args: Prisma.AlertCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AlertCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>[]
+        }
+        delete: {
+          args: Prisma.AlertDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>
+        }
+        update: {
+          args: Prisma.AlertUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>
+        }
+        deleteMany: {
+          args: Prisma.AlertDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AlertUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AlertUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>[]
+        }
+        upsert: {
+          args: Prisma.AlertUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertPayload>
+        }
+        aggregate: {
+          args: Prisma.AlertAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAlert>
+        }
+        groupBy: {
+          args: Prisma.AlertGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AlertGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AlertCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AlertCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -914,6 +1064,70 @@ export const HumanReviewScalarFieldEnum = {
 } as const
 
 export type HumanReviewScalarFieldEnum = (typeof HumanReviewScalarFieldEnum)[keyof typeof HumanReviewScalarFieldEnum]
+
+
+export const MonitoringPlanScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  planName: 'planName',
+  clinicalNotes: 'clinicalNotes',
+  monitoringFrequency: 'monitoringFrequency',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  nextReviewDate: 'nextReviewDate',
+  minHeartRate: 'minHeartRate',
+  maxHeartRate: 'maxHeartRate',
+  minSystolicBP: 'minSystolicBP',
+  maxSystolicBP: 'maxSystolicBP',
+  minDiastolicBP: 'minDiastolicBP',
+  maxDiastolicBP: 'maxDiastolicBP',
+  minSpo2: 'minSpo2',
+  minTemperature: 'minTemperature',
+  maxTemperature: 'maxTemperature',
+  minGlucose: 'minGlucose',
+  maxGlucose: 'maxGlucose',
+  alertSeverity: 'alertSeverity',
+  escalationRequired: 'escalationRequired',
+  escalationContact: 'escalationContact',
+  escalationInstructions: 'escalationInstructions',
+  careInstructions: 'careInstructions',
+  patientNotification: 'patientNotification',
+  status: 'status',
+  approvedBy: 'approvedBy',
+  approvedAt: 'approvedAt',
+  clinicianRemarks: 'clinicianRemarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonitoringPlanScalarFieldEnum = (typeof MonitoringPlanScalarFieldEnum)[keyof typeof MonitoringPlanScalarFieldEnum]
+
+
+export const AlertScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  observationId: 'observationId',
+  monitoringPlanId: 'monitoringPlanId',
+  assignedDoctorId: 'assignedDoctorId',
+  parameter: 'parameter',
+  observedValue: 'observedValue',
+  minimumAllowed: 'minimumAllowed',
+  maximumAllowed: 'maximumAllowed',
+  condition: 'condition',
+  message: 'message',
+  severity: 'severity',
+  status: 'status',
+  escalationRequired: 'escalationRequired',
+  escalatedAt: 'escalatedAt',
+  escalationNotes: 'escalationNotes',
+  acknowledgedAt: 'acknowledgedAt',
+  resolvedAt: 'resolvedAt',
+  resolutionNotes: 'resolutionNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AlertScalarFieldEnum = (typeof AlertScalarFieldEnum)[keyof typeof AlertScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1106,6 +1320,48 @@ export type EnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
 export type ListEnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'AlertSeverity'
+ */
+export type EnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity'>
+    
+
+
+/**
+ * Reference to a field of type 'AlertSeverity[]'
+ */
+export type ListEnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MonitoringPlanStatus'
+ */
+export type EnumMonitoringPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MonitoringPlanStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'MonitoringPlanStatus[]'
+ */
+export type ListEnumMonitoringPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MonitoringPlanStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AlertStatus'
+ */
+export type EnumAlertStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AlertStatus[]'
+ */
+export type ListEnumAlertStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertStatus[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -1262,6 +1518,8 @@ export type GlobalOmitConfig = {
   patientAssignment?: Prisma.PatientAssignmentOmit
   clinicalObservation?: Prisma.ClinicalObservationOmit
   humanReview?: Prisma.HumanReviewOmit
+  monitoringPlan?: Prisma.MonitoringPlanOmit
+  alert?: Prisma.AlertOmit
 }
 
 /* Types for Logging */

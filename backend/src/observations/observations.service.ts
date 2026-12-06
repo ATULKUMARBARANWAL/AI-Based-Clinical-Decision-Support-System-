@@ -15,6 +15,7 @@ import {
   SleepQuality,
   ActivityLevel,
   MedicationAdherence,
+  MonitoringPlanStatus,
 } from '../generated/prisma/client.js';
 
 interface ObservationInput {
@@ -56,14 +57,25 @@ interface ObservationInput {
 
 type UpdateObservationInput = Omit<ObservationInput, 'patientId'>;
 
+interface AuthUser {
+  id: string;
+  role: UserRole;
+}
+
+export interface ThresholdBreach {
+  parameter: string;
+  observedValue: number;
+  minimumAllowed: number | null;
+  maximumAllowed: number | null;
+  condition: string;
+}
+
 @Injectable()
 export class ObservationsService {
   constructor(private readonly prisma: PrismaService) {}
 
   // ==========================================
   // VERIFY PATIENT ACCESS
-  // Admin: All patients
-  // Doctor: Assigned patients only
   // ==========================================
 
   private async verifyPatientAccess(
@@ -125,8 +137,148 @@ export class ObservationsService {
   }
 
   // ==========================================
+  // MONITORING PLAN THRESHOLD COMPARISON
+  // ==========================================
+
+  private evaluateMonitoringPlan(
+    observation: any,
+    plan: any,
+  ) {
+    const breaches: ThresholdBreach[] = [];
+
+    const checkRange = (
+      parameter: string,
+      value: number | null,
+      min: number | null,
+      max: number | null,
+    ) => {
+      if (value === null || value === undefined) {
+        return;
+      }
+
+      if (min !== null && min !== undefined && value < min) {
+        breaches.push({
+          parameter,
+          observedValue: value,
+          minimumAllowed: min,
+          maximumAllowed: max,
+          condition: 'BELOW_MINIMUM',
+        });
+      }
+
+      if (max !== null && max !== undefined && value > max) {
+        breaches.push({
+          parameter,
+          observedValue: value,
+          minimumAllowed: min,
+          maximumAllowed: max,
+          condition: 'ABOVE_MAXIMUM',
+        });
+      }
+    };
+
+    checkRange(
+      'HEART_RATE',
+      observation.heartRate,
+      plan.minHeartRate,
+      plan.maxHeartRate,
+    );
+
+    checkRange(
+      'SYSTOLIC_BP',
+      observation.systolicBP,
+      plan.minSystolicBP,
+      plan.maxSystolicBP,
+    );
+
+    checkRange(
+      'DIASTOLIC_BP',
+      observation.diastolicBP,
+      plan.minDiastolicBP,
+      plan.maxDiastolicBP,
+    );
+
+    checkRange(
+      'SPO2',
+      observation.spo2,
+      plan.minSpo2,
+      null,
+    );
+
+    checkRange(
+      'TEMPERATURE',
+      observation.temperature,
+      plan.minTemperature,
+      plan.maxTemperature,
+    );
+
+    checkRange(
+      'GLUCOSE',
+      observation.glucose,
+      plan.minGlucose,
+      plan.maxGlucose,
+    );
+
+    return {
+      planId: plan.id,
+      planName: plan.planName,
+      alertSeverity: plan.alertSeverity,
+      escalationRequired: plan.escalationRequired,
+      thresholdBreached: breaches.length > 0,
+      breaches,
+    };
+  }
+
+  // ==========================================
+  // AUTOMATIC ALERT CREATION
+  // One alert per breached parameter
+  // ==========================================
+
+  private async createAlertsForBreaches(
+    observation: any,
+    plan: any,
+    breaches: ThresholdBreach[],
+    doctorId: string,
+  ) {
+    const createdAlerts = [];
+
+    for (const breach of breaches) {
+      const message =
+        `${breach.parameter} threshold breached. ` +
+        `Observed value: ${breach.observedValue}. ` +
+        `Condition: ${breach.condition}. ` +
+        `Monitoring plan: ${plan.planName}.`;
+
+      const alert = await this.prisma.alert.create({
+        data: {
+          patientId: observation.patientId,
+          observationId: observation.id,
+          monitoringPlanId: plan.id,
+          assignedDoctorId: doctorId,
+
+          parameter: breach.parameter,
+          observedValue: breach.observedValue,
+          minimumAllowed: breach.minimumAllowed,
+          maximumAllowed: breach.maximumAllowed,
+          condition: breach.condition,
+          message,
+
+          severity: plan.alertSeverity,
+          escalationRequired: plan.escalationRequired,
+        },
+      });
+
+      createdAlerts.push(alert);
+    }
+
+    return createdAlerts;
+  }
+
+  // ==========================================
   // CREATE OBSERVATION
   // Doctor only - Assigned patients
+  // Compare monitoring plans
+  // Automatically save alerts
   // ==========================================
 
   async create(
@@ -173,25 +325,109 @@ export class ObservationsService {
       );
     }
 
-    this.validateObservationData({ recordedAt, ...data });
+    this.validateObservationData({
+      recordedAt,
+      ...data,
+    });
 
     const observationDate = recordedAt
       ? new Date(recordedAt)
       : undefined;
 
-    return this.prisma.clinicalObservation.create({
-      data: {
-        patientId,
-        ...observationFields,
-        ...(source !== undefined && { source }),
-        ...(observationDate && {
-          recordedAt: observationDate,
-        }),
+    // STEP 1: SAVE OBSERVATION
+
+    const observation =
+      await this.prisma.clinicalObservation.create({
+        data: {
+          patientId,
+          ...observationFields,
+          ...(source !== undefined && { source }),
+          ...(observationDate && {
+            recordedAt: observationDate,
+          }),
+        },
+        include: {
+          patient: true,
+        },
+      });
+
+    // STEP 2: FETCH ACTIVE MONITORING PLANS
+
+    const now = new Date();
+
+    const activePlans =
+      await this.prisma.monitoringPlan.findMany({
+        where: {
+          patientId,
+          status: MonitoringPlanStatus.ACTIVE,
+          startDate: {
+            lte: now,
+          },
+          OR: [
+            { endDate: null },
+            { endDate: { gte: now } },
+          ],
+        },
+      });
+
+    // STEP 3: COMPARE OBSERVATION WITH PLANS
+
+    const monitoringResults = activePlans.map(
+      (plan) =>
+        this.evaluateMonitoringPlan(
+          observation,
+          plan,
+        ),
+    );
+
+    // STEP 4: FIND BREACHED PLANS
+
+    const breachedPlans = monitoringResults.filter(
+      (result) => result.thresholdBreached,
+    );
+
+    // STEP 5: AUTOMATICALLY CREATE DATABASE ALERTS
+
+    const createdAlerts = [];
+
+    for (const result of breachedPlans) {
+      const plan = activePlans.find(
+        (item) => item.id === result.planId,
+      );
+
+      if (!plan) {
+        continue;
+      }
+
+      const alerts = await this.createAlertsForBreaches(
+        observation,
+        plan,
+        result.breaches,
+        userId,
+      );
+
+      createdAlerts.push(...alerts);
+    }
+
+    // STEP 6: RETURN COMPLETE RESULT
+
+    return {
+      message: 'Observation created successfully.',
+
+      observation,
+
+      monitoringEvaluation: {
+        plansChecked: activePlans.length,
+
+        thresholdBreachesFound: breachedPlans.length,
+
+        alertsCreated: createdAlerts.length,
+
+        results: monitoringResults,
       },
-      include: {
-        patient: true,
-      },
-    });
+
+      alerts: createdAlerts,
+    };
   }
 
   // ==========================================

@@ -55,7 +55,9 @@ export const ModelName = {
   Patient: 'Patient',
   PatientAssignment: 'PatientAssignment',
   ClinicalObservation: 'ClinicalObservation',
-  HumanReview: 'HumanReview'
+  HumanReview: 'HumanReview',
+  MonitoringPlan: 'MonitoringPlan',
+  Alert: 'Alert'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -158,6 +160,70 @@ export const HumanReviewScalarFieldEnum = {
 } as const
 
 export type HumanReviewScalarFieldEnum = (typeof HumanReviewScalarFieldEnum)[keyof typeof HumanReviewScalarFieldEnum]
+
+
+export const MonitoringPlanScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  planName: 'planName',
+  clinicalNotes: 'clinicalNotes',
+  monitoringFrequency: 'monitoringFrequency',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  nextReviewDate: 'nextReviewDate',
+  minHeartRate: 'minHeartRate',
+  maxHeartRate: 'maxHeartRate',
+  minSystolicBP: 'minSystolicBP',
+  maxSystolicBP: 'maxSystolicBP',
+  minDiastolicBP: 'minDiastolicBP',
+  maxDiastolicBP: 'maxDiastolicBP',
+  minSpo2: 'minSpo2',
+  minTemperature: 'minTemperature',
+  maxTemperature: 'maxTemperature',
+  minGlucose: 'minGlucose',
+  maxGlucose: 'maxGlucose',
+  alertSeverity: 'alertSeverity',
+  escalationRequired: 'escalationRequired',
+  escalationContact: 'escalationContact',
+  escalationInstructions: 'escalationInstructions',
+  careInstructions: 'careInstructions',
+  patientNotification: 'patientNotification',
+  status: 'status',
+  approvedBy: 'approvedBy',
+  approvedAt: 'approvedAt',
+  clinicianRemarks: 'clinicianRemarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonitoringPlanScalarFieldEnum = (typeof MonitoringPlanScalarFieldEnum)[keyof typeof MonitoringPlanScalarFieldEnum]
+
+
+export const AlertScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  observationId: 'observationId',
+  monitoringPlanId: 'monitoringPlanId',
+  assignedDoctorId: 'assignedDoctorId',
+  parameter: 'parameter',
+  observedValue: 'observedValue',
+  minimumAllowed: 'minimumAllowed',
+  maximumAllowed: 'maximumAllowed',
+  condition: 'condition',
+  message: 'message',
+  severity: 'severity',
+  status: 'status',
+  escalationRequired: 'escalationRequired',
+  escalatedAt: 'escalatedAt',
+  escalationNotes: 'escalationNotes',
+  acknowledgedAt: 'acknowledgedAt',
+  resolvedAt: 'resolvedAt',
+  resolutionNotes: 'resolutionNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AlertScalarFieldEnum = (typeof AlertScalarFieldEnum)[keyof typeof AlertScalarFieldEnum]
 
 
 export const SortOrder = {

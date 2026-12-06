@@ -42,3 +42,13 @@ export type ClinicalObservation = Prisma.ClinicalObservationModel
  * 
  */
 export type HumanReview = Prisma.HumanReviewModel
+/**
+ * Model MonitoringPlan
+ * 
+ */
+export type MonitoringPlan = Prisma.MonitoringPlanModel
+/**
+ * Model Alert
+ * 
+ */
+export type Alert = Prisma.AlertModel
