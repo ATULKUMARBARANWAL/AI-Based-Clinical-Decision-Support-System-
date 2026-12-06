@@ -5,11 +5,16 @@ import {
   Post,
   Get,
   Req,
+  Res,
   UseGuards,
   HttpCode,
 } from '@nestjs/common';
 
-import type { Request } from 'express';
+import type {
+  Request,
+  Response,
+  CookieOptions,
+} from 'express';
 
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
@@ -29,6 +34,13 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
   ) {}
+
+  private readonly cookieOptions: CookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+  };
 
   // ==========================================
   // INITIAL ADMIN SETUP
@@ -54,14 +66,31 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(200)
-  login(
+  async login(
     @Body()
     body: {
       email: string;
       password: string;
     },
+
+    @Res({ passthrough: true })
+    response: Response,
   ) {
-    return this.authService.login(body);
+    const result = await this.authService.login(body);
+
+    response.cookie(
+      'access_token',
+      result.accessToken,
+      {
+        ...this.cookieOptions,
+        maxAge: 24 * 60 * 60 * 1000,
+      },
+    );
+
+    return {
+      message: result.message,
+      user: result.user,
+    };
   }
 
   // ==========================================
@@ -76,4 +105,26 @@ export class AuthController {
   ) {
     return this.authService.getProfile(req.user.id);
   }
+
+  // ==========================================
+  // USER LOGOUT
+  // POST /auth/logout
+  // ==========================================
+
+  @Post('logout')
+  @HttpCode(200)
+  logout(
+    @Res({ passthrough: true })
+    response: Response,
+  ) {
+    response.clearCookie(
+      'access_token',
+      this.cookieOptions,
+    );
+
+    return {
+      message: 'Logout successful.',
+    };
+  }
 }
+
