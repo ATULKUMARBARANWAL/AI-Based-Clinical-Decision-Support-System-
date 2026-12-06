@@ -1,0 +1,13 @@
+"use client";
+import type { ClinicalPatient } from "../types/clinical.types";
+import type { RecordData } from "../services/workspace.service";
+const numbers = ["minHeartRate","maxHeartRate","minSystolicBP","maxSystolicBP","minDiastolicBP","maxDiastolicBP","minSpo2","minTemperature","maxTemperature","minGlucose","maxGlucose"];
+const texts = ["planName","monitoringFrequency","clinicalNotes","escalationContact","escalationInstructions","careInstructions"];
+const dates = ["startDate","endDate","nextReviewDate"];
+export default function MonitoringPlanForm({patients,record,busy,onSave}: {patients:ClinicalPatient[];record?:RecordData;busy:boolean;onSave:(data:RecordData)=>void}) {
+ return <form className="panel space-y-4" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const data:RecordData={};for(const k of texts) data[k]=String(f.get(k)??"");for(const k of numbers){const v=String(f.get(k)??"");if(v!=="")data[k]=Number(v);else if(record)data[k]=null;}for(const k of dates){const v=String(f.get(k)??"");if(v)data[k]=new Date(v).toISOString();else if(record)data[k]=null;}data.alertSeverity=f.get("alertSeverity");data.escalationRequired=f.has("escalationRequired");data.patientNotification=f.has("patientNotification");if(!record)data.patientId=f.get("patientId");onSave(data);}}>
+ <h2 className="font-bold text-xl">{record?"Edit":"Create"} monitoring plan</h2>
+ {!record&&<label>Patient<select name="patientId" required className="field"><option value="">Select patient</option>{patients.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
+ <div className="grid sm:grid-cols-2 gap-3">{texts.map(k=><label key={k} className="capitalize">{k.replace(/([a-z])([A-Z])/g,"$1 $2")}<input className="field" name={k} defaultValue={record?.[k]??""} required={k==="planName"||k==="monitoringFrequency"}/></label>)}{dates.map(k=><label key={k}>{k}<input className="field" type="date" name={k} required={k==="startDate"} defaultValue={record?.[k]?.slice(0,10)??""}/></label>)}{numbers.map(k=><label key={k}>{k.replace(/([a-z])([A-Z])/g,"$1 $2")}<input className="field" type="number" step="any" name={k} defaultValue={record?.[k]??""}/></label>)}</div>
+ <label>Severity<select className="field" name="alertSeverity" defaultValue={record?.alertSeverity??"MEDIUM"}>{["LOW","MEDIUM","HIGH","URGENT"].map(v=><option key={v}>{v}</option>)}</select></label><label className="block"><input type="checkbox" name="escalationRequired" defaultChecked={record?.escalationRequired}/> Escalation required</label><label className="block"><input type="checkbox" name="patientNotification" defaultChecked={record?.patientNotification}/> Patient notification</label><button className="btn" disabled={busy}>Save plan</button></form>;
+}

@@ -1,3 +1,4 @@
+import ClinicalWorkspaceContainer from "../container/ClinicalWorkspaceContainer";
 import OverviewContainer from "../container/OverviewContainer";
 import PatientManagementContainer from "../container/PatientManagementContainer";
 import ObservationContainer from "../container/ObservationContainer";
@@ -10,7 +11,7 @@ export default function DashboardContentSection(p: PortalProps & { filtered: Por
   const { role, tab, people, filtered, statistics } = p;
   const admin = role === "admin";
   return (<>
-    {tab === 'Overview' || tab === 'Activity' ? <OverviewContainer key={tab} role={role} activityOnly={tab === 'Activity'} /> : tab === 'Patients' && admin ? <PatientManagementContainer onChanged={p.refreshPatients} /> : tab === 'Observations' && !admin ? <ObservationContainer key={p.data.patientId} initialPatientId={p.data.patientId} /> : tab === 'Case details' && p.item && !admin ? <CaseReview
+    {['Monitoring Plans','Alerts','AI Workflow','Human Review','Reports','Patient details'].includes(tab) ? <ClinicalWorkspaceContainer key={tab+p.data.patientId} tab={tab} admin={admin} patientId={tab==='Patient details'?p.data.patientId:undefined}/> : tab === 'Overview' || tab === 'Activity' ? <OverviewContainer key={tab} role={role} activityOnly={tab === 'Activity'} /> : tab === 'Patients' && admin ? <PatientManagementContainer onChanged={p.refreshPatients} /> : tab === 'Observations' && !admin ? <ObservationContainer key={p.data.patientId} initialPatientId={p.data.patientId} /> : tab === 'Case details' && p.item && !admin ? <CaseReview
       key={p.item.id}
       item={p.item}
       onAnalyse={p.analyse}
@@ -30,7 +31,7 @@ export default function DashboardContentSection(p: PortalProps & { filtered: Por
       >
         <div>
           <b>
-            {x.name}
+            <button className="text-blue-700" onClick={()=>{p.start(x);p.setTab("Patient details");}}>{x.name}</button>
           </b>
 
           <p className="muted text-sm">Age

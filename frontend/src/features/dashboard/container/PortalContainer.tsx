@@ -190,12 +190,12 @@ export default function PortalContainer({ role }: {
     'Overview',
     'Patients',
     'Doctors',
+    'Monitoring Plans', 'Alerts', 'Human Review',
     'Activity'
   ] : [
     'Overview',
     'Patients',
-    'Reports',
-    'Observations'
+    'Observations', 'Monitoring Plans', 'Alerts', 'AI Workflow', 'Human Review', 'Reports'
   ];
 
   const icons = [
@@ -203,7 +203,7 @@ export default function PortalContainer({ role }: {
     Users,
     ClipboardList,
     FileText,
-    ClipboardList
+    ClipboardList, ClipboardList, ClipboardList, FileText, FileText
   ];
 
   const filtered = visible.filter(c => (c.data.name + ' ' + c.data.symptoms + ' ' + c.id).toLowerCase().includes(p.query.toLowerCase()) && (tab !== 'Reports' || c.status === 'Reviewed'));
