@@ -25,14 +25,14 @@ export default function AppointmentSection() {
             </p>
 
             <p className="mt-4 text-sm text-blue-100">
-              Explore the demo patient portal. Live appointment booking is not connected yet.
+              Contact the care team for information. Live appointment booking is not connected yet.
             </p>
           </div>
 
           <Link
-            href="/auth/login"
+            href="#contact"
             className="mt-7 inline-flex shrink-0 items-center gap-3 rounded-xl bg-white px-6 py-4 font-semibold text-blue-800 lg:mt-0"
-          >Request an appointment
+          >Contact us
             <ArrowRight size={20} />
           </Link>
         </div>

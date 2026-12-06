@@ -3,8 +3,10 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Role, Session } from "@/features/auth/types/login.types";
 import type { Patient, Case, Intake } from "@/features/dashboard/types/portal.types";
+import { getSession, setSession as clearOrSetSession } from "@/features/auth/services/session";
 import { load, save } from "@/lib/storage";
-import { patients } from "@/features/dashboard/services/patient.seed";
+import { getPatients, getMyPatients } from "../services/clinical.service";
+import { api } from "@/features/auth/services/api";
 import {
   LayoutDashboard,
   Users,
@@ -60,20 +62,28 @@ export default function PortalContainer({ role }: {
 
   useEffect(() => {
     const refresh = () => {
-      const a = load<Session | null>('session', null);
+      const a = getSession();
       if (!a || a.role !== role) {
-        router.replace('/auth/login');
+        router.replace(a ? '/dashboard/' + a.role : '/auth/login');
 
         return;
       }
       setSession(a);
-      setPeople(load('patients', patients));
+      void refreshPatients();
       setCases(load('cases', initialCases));
     };
     refresh();
     window.addEventListener('storage', refresh);
-    return () => window.removeEventListener('storage', refresh);
+    window.addEventListener('carepulse-session', refresh);
+    return () => { window.removeEventListener('storage', refresh); window.removeEventListener('carepulse-session', refresh); };
   }, [role, router]);
+
+  async function refreshPatients() {
+    try {
+      const records = await (role === 'admin' ? getPatients() : getMyPatients());
+      setPeople(records.map(p => ({ ...p, age: String(p.age), contact: '', active: true })));
+    } catch { setPeople([]); }
+  }
 
   function updateCases(next: Case[]) {
     setCases(next);
@@ -86,7 +96,7 @@ export default function PortalContainer({ role }: {
   }
 
   function start(p?: Patient) {
-    const person = role === 'patient' ? people.find(x => x.id === (session?.patientId || 'P-001')) : p;
+    const person = p;
     setData({
       ...emptyIntake,
       ...(person ? {
@@ -97,25 +107,19 @@ export default function PortalContainer({ role }: {
         contact: person.contact
       } : {})
     });
-    setTab('New assessment');
+    setTab('Observations');
   }
 
   function submit() {
-    const id = role === 'patient' ? (session?.patientId || 'P-001') : data.patientId || crypto.randomUUID();
-    const p = {
-      id,
-      name: data.name,
-      age: data.age,
-      gender: data.gender,
-      contact: data.contact,
-      active: true
-    };
-    updatePeople([...people.filter(x => x.id !== id), p]);
+    const person = people.find(p => p.id === data.patientId);
+    if (!person) return;
+    const id = person.id;
     const item: Case = {
       id: crypto.randomUUID(),
       data: {
         ...data,
-        patientId: id
+        patientId: id,
+        name: person.name, age: person.age, gender: person.gender
       },
       created: new Date().toISOString(),
       status: 'Submitted'
@@ -125,7 +129,7 @@ export default function PortalContainer({ role }: {
     setTab('Case details');
   }
 
-  const visible = role === 'patient' ? cases.filter(c => c.data.patientId === (session?.patientId || 'P-001')) : cases;
+  const visible = cases;
 
   const item = visible.find(c => c.id === selected);
 
@@ -136,7 +140,7 @@ export default function PortalContainer({ role }: {
   const p: PortalProps = {
     role: role,
     session: session,
-    people: role === 'patient' ? people.filter(p => p.id === (session.patientId || 'P-001')) : people,
+    people: people,
     cases: visible,
     tab: tab,
     setTab: setTab,
@@ -156,9 +160,7 @@ export default function PortalContainer({ role }: {
       active: !p.active
     } : p)),
     logout: () => {
-      localStorage.removeItem('cdss:session');
-      window.dispatchEvent(new Event('carepulse-session'));
-      router.replace('/auth/login');
+      void api('/auth/logout', { method: 'POST' }).then(() => { clearOrSetSession(null); router.replace('/auth/login'); }).catch(() => { window.alert('Unable to sign out. Please retry.'); });
     },
     analyse: async () => {
       if (!item)
@@ -182,13 +184,9 @@ export default function PortalContainer({ role }: {
     }
   };
 
-  const admin = role === 'admin', patient = role === 'patient';
+  const admin = role === 'admin';
 
-  const nav = patient ? [
-    'Overview',
-    'My assessments',
-    'Reports'
-  ] : admin ? [
+  const nav = admin ? [
     'Overview',
     'Patients',
     'Doctors',
@@ -196,24 +194,24 @@ export default function PortalContainer({ role }: {
   ] : [
     'Overview',
     'Patients',
-    'Assessments',
-    'Reports'
+    'Reports',
+    'Observations'
   ];
 
   const icons = [
     LayoutDashboard,
     Users,
     ClipboardList,
-    FileText
+    FileText,
+    ClipboardList
   ];
 
   const filtered = visible.filter(c => (c.data.name + ' ' + c.data.symptoms + ' ' + c.id).toLowerCase().includes(p.query.toLowerCase()) && (tab !== 'Reports' || c.status === 'Reviewed'));
   const statistics: [string, number][] = [
-    [patient ? 'My assessments' : admin ? 'Patients' : 'Registered patients', patient ? visible.length : people.length],
+    [admin ? 'Patients' : 'Registered patients', people.length],
     ['Pending review', visible.filter(c => c.status !== 'Reviewed').length],
     ['Reviewed reports', visible.filter(c => c.status === 'Reviewed').length]
   ];
-  const doctorName = "Demo Doctor";
   return (<div className="min-h-screen lg:grid lg:grid-cols-[245px_1fr]">
     <SidebarSection
       role={role}
@@ -231,7 +229,7 @@ export default function PortalContainer({ role }: {
           {...p}
           filtered={filtered}
           statistics={statistics}
-          doctorName={doctorName}
+          refreshPatients={refreshPatients}
         />
         <p className="muted text-xs mt-6">Demo workspace · Fictional data only · Not for clinical use
         </p>

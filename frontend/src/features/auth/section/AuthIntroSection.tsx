@@ -7,7 +7,7 @@ export default function AuthIntroSection() {
     <h1 className="text-4xl lg:text-5xl font-bold mt-12">Your connected care workspace.
     </h1>
 
-    <p className="text-blue-200 mt-5 text-lg">Share health information and access clinician-reviewed assessments.
+    <p className="text-blue-200 mt-5 text-lg">Secure staff access to clinical assessments and administration.
     </p>
 
     <p className="text-blue-200 mt-8">Educational demonstration. Use fictional data only.

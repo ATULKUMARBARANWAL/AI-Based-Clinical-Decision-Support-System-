@@ -161,6 +161,7 @@ export default function AssessmentForm({ data, onChange, onSubmit, patients, pat
     {step === 0 && !patientMode && <label className="block mb-5">Existing patient
       <select
         className="field"
+        required
         value={data.patientId}
         onChange={e => {
           const p = patients.find(p => p.id === e.target.value);
@@ -174,7 +175,7 @@ export default function AssessmentForm({ data, onChange, onSubmit, patients, pat
           });
         }}
       >
-        <option value="">New patient
+        <option value="">Select assigned patient
         </option>
 
         {patients.filter(p => p.active).map(p => <option
@@ -197,6 +198,7 @@ export default function AssessmentForm({ data, onChange, onSubmit, patients, pat
           className="field"
           rows={3}
           required={f.required}
+          readOnly={!patientMode && ["name", "age", "gender"].includes(f.key)}
           value={data[f.key]}
           onChange={e => onChange({
             ...data,
@@ -209,6 +211,7 @@ export default function AssessmentForm({ data, onChange, onSubmit, patients, pat
           min={f.type === 'number' ? 0 : undefined}
           max={f.key === 'age' ? 130 : f.key === 'oxygen' ? 100 : undefined}
           required={f.required}
+          readOnly={!patientMode && ["name", "age", "gender"].includes(f.key)}
           value={data[f.key]}
           onChange={e => onChange({
             ...data,

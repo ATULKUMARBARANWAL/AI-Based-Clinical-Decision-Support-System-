@@ -19,7 +19,7 @@ export default function ProfileContainer() {
 
   const [message, setMessage] = useState('');
 
-  const key = (session: Session) => `profile:${session.role}:${session.patientId || session.email || session.name}`;
+  const key = (session: Session) => `profile:${session.role}:${session.email || session.name}`;
 
   useEffect(() => {
     const session = getSession();

@@ -23,7 +23,7 @@ const services: Service[] = [
   },
   {
     title: 'Clinical assessments',
-    description: 'Share a detailed health assessment with your doctor, including symptoms and vital signs, to support informed decisions.',
+    description: 'Clinicians record symptoms and vital signs to support informed decisions.',
     icon: 'assessment'
   },
   {
@@ -33,7 +33,7 @@ const services: Service[] = [
   },
   {
     title: 'Clinical reports',
-    description: 'Read clinician-reviewed summaries and documented next steps in your patient portal.',
+    description: 'Clinicians can review summaries and document next steps.',
     icon: 'reports'
   },
   {
@@ -42,8 +42,8 @@ const services: Service[] = [
     icon: 'review'
   },
   {
-    title: 'Patient portal',
-    description: 'Submit health information and revisit your assessment history from one convenient digital workspace.',
+    title: 'Staff workspace',
+    description: 'Manage clinical assessments in a staff-only workspace.',
     icon: 'access'
   }
 ];
@@ -78,7 +78,7 @@ const steps = [
   [
     '01',
     'Share your health details',
-    'Enter symptoms, medical history and any available readings.'
+    'Your clinician records symptoms, medical history and available readings.'
   ],
   [
     '02',
@@ -88,7 +88,7 @@ const steps = [
   [
     '03',
     'Understand your next steps',
-    'Return to your portal to view a clinician-reviewed report.'
+    'Your clinician documents the reviewed report.'
   ]
 ];
 const benefits = [
@@ -105,7 +105,7 @@ const benefits = [
   {
     icon: Clock,
     title: 'Convenient digital access',
-    description: 'Revisit your assessment history and reviewed reports through your portal.'
+    description: 'Clinicians can revisit assessment history and reviewed reports.'
   },
   {
     icon: ShieldCheck,

@@ -3,14 +3,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import AuthIntroSection from "../section/AuthIntroSection";
 import LoginSection from "../section/LoginSection";
-import type { Role, Session } from "@/features/auth/types/login.types";
-import { load } from "@/lib/storage";
+import type { Role } from "@/features/auth/types/login.types";
+import { signIn } from "../services/auth.service";
 import { roleNames } from "@/features/auth/types/role.constants";
-import { passwordHash, setSession, type RegisteredPatient } from "../services/session";
+import { setSession } from "../services/session";
 export default function LoginContainer() {
   const router = useRouter();
 
-  const [role, setRole] = useState<Role>("patient");
+  const [role, setRole] = useState<Role>("doctor");
 
   const [email, setEmail] = useState("");
 
@@ -26,42 +26,7 @@ export default function LoginContainer() {
     setBusy(true);
 
     try {
-      if (process.env.NEXT_PUBLIC_DEMO_MODE !== "true")
-        throw new Error("Connect the authentication backend first.");
-
-      const address = email.trim().toLowerCase();
-
-      let session: Session | undefined;
-
-      const registered = role === 'patient' ? load<RegisteredPatient[]>("registered", []).find(a => a.email === address) : undefined;
-
-      if (registered) {
-        if (await passwordHash(password, registered.salt) !== registered.hash)
-          throw new Error("Invalid credentials.");
-
-        session = {
-          role,
-          name: registered.name,
-          email: address,
-          patientId: registered.patientId
-        };
-      }
-      else {
-        const response = await fetch("/api/demo-login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            role,
-            email: address,
-            password
-          })
-        });
-
-        if (!response.ok)
-          throw new Error("Credentials do not match the selected role.");
-
-        session = await response.json() as Session;
-      }
+      const session = await signIn(email.trim().toLowerCase(), password, role);
 
       setSession(session);
 

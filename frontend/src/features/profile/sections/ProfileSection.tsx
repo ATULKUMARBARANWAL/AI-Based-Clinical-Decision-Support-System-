@@ -4,7 +4,6 @@ import {
   Pencil,
   UserRound,
   MapPin,
-  Phone,
   ShieldCheck
 } from 'lucide-react';
 import BrandLogo from '@/common/BrandLogo';
@@ -99,9 +98,7 @@ export default function ProfileSection(p: Props) {
             {roleNames[user.role]}
           </span>
 
-          {user.patientId && <p className="mt-4 text-sm text-slate-500">Patient ID:
-            {user.patientId}
-          </p>}
+
 
           <div className="mt-6 border-t border-slate-100 pt-5 text-left text-sm text-slate-500">
             <ShieldCheck
@@ -175,21 +172,7 @@ export default function ProfileSection(p: Props) {
             </div>
           </section>
 
-          {user.role === 'patient' ? <section className="panel">
-            <h2 className="flex items-center gap-2 text-xl font-bold">
-              <Phone
-                size={22}
-                className="text-blue-700"
-              />
-              Emergency contact
-            </h2>
-
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              {field('Contact name', 'emergencyName')}
-
-              {field('Contact phone', 'emergencyPhone', 'tel')}
-            </div>
-          </section> : <section className="panel">
+          <section className="panel">
             <h2 className="text-xl font-bold">Professional information
             </h2>
 
@@ -202,7 +185,7 @@ export default function ProfileSection(p: Props) {
                 {field('Registration number', 'registration')}
               </>}
             </div>
-          </section>}
+          </section>
 
           {editing && <div className="flex flex-wrap justify-end gap-3">
             <button

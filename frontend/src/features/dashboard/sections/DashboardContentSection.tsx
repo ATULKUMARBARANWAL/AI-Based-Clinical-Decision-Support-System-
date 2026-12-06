@@ -1,26 +1,22 @@
+import OverviewContainer from "../container/OverviewContainer";
+import PatientManagementContainer from "../container/PatientManagementContainer";
+import ObservationContainer from "../container/ObservationContainer";
+import DoctorManagementContainer from "../container/DoctorManagementContainer";
 import { Search } from "lucide-react";
-import AssessmentForm from "../components/AssessmentForm";
 import CaseReview from "../components/CaseReview";
 import type { PortalProps } from "../types/portal.types";
 
-export default function DashboardContentSection(p: PortalProps & { filtered: PortalProps["cases"]; statistics: [string, number][]; doctorName: string }) {
+export default function DashboardContentSection(p: PortalProps & { filtered: PortalProps["cases"]; statistics: [string, number][]; refreshPatients: () => void }) {
   const { role, tab, people, filtered, statistics } = p;
   const admin = role === "admin";
-  const patient = role === "patient";
   return (<>
-    {tab === 'New assessment' && !admin ? <AssessmentForm
-      data={p.data}
-      onChange={p.setData}
-      onSubmit={p.submit}
-      patients={people}
-      patientMode={patient}
-    /> : tab === 'Case details' && p.item && !admin ? <CaseReview
+    {tab === 'Overview' || tab === 'Activity' ? <OverviewContainer key={tab} role={role} activityOnly={tab === 'Activity'} /> : tab === 'Patients' && admin ? <PatientManagementContainer onChanged={p.refreshPatients} /> : tab === 'Observations' && !admin ? <ObservationContainer key={p.data.patientId} initialPatientId={p.data.patientId} /> : tab === 'Case details' && p.item && !admin ? <CaseReview
       key={p.item.id}
       item={p.item}
       onAnalyse={p.analyse}
       onPublish={p.publish}
-      patientMode={patient}
-    /> : tab === 'Patients' && !patient ? <div className="panel">
+      patientMode={false}
+    /> : tab === 'Patients' ? <div className="panel">
       <input
         className="field mb-4"
         placeholder="Search patients"
@@ -47,22 +43,12 @@ export default function DashboardContentSection(p: PortalProps & { filtered: Por
         <button
           className="btn secondary"
           disabled={!admin && !x.active}
-          onClick={() => admin ? p.toggle(x.id) : p.start(x)}
+          onClick={() => { p.start(x); p.setTab('Observations'); }}
         >
-          {admin ? (x.active ? 'Deactivate' : 'Activate') : 'New assessment'}
+          Add observation
         </button>
       </div>)}
-    </div> : tab === 'Doctors' && admin ? <div className="panel">
-      <h2 className="font-bold">
-        {p.doctorName}
-      </h2>
-
-      <p className="muted">Demo account
-      </p>
-
-      <p className="mt-3 text-sm">Doctor account creation requires backend integration.
-      </p>
-    </div> : <>
+    </div> : tab === 'Doctors' && admin ? <DoctorManagementContainer /> : <>
       {tab === 'Overview' && <div className="grid sm:grid-cols-3 gap-4 mb-7">
         {statistics.map(([label, value]) => <div
           className="panel"
@@ -80,7 +66,7 @@ export default function DashboardContentSection(p: PortalProps & { filtered: Por
 
       <div className="panel">
         <h2 className="font-bold text-xl">
-          {tab === 'Activity' ? 'Assessment activity' : tab === 'Reports' ? 'Reviewed reports' : 'Recent assessments'}
+          Reviewed reports
         </h2>
 
         <div className="relative mt-4">
@@ -91,7 +77,7 @@ export default function DashboardContentSection(p: PortalProps & { filtered: Por
 
           <input
             className="field pl-10"
-            placeholder="Search assessments"
+            placeholder="Search reports"
             value={p.query}
             onChange={e => p.setQuery(e.target.value)}
           />
@@ -145,7 +131,7 @@ export default function DashboardContentSection(p: PortalProps & { filtered: Por
             </tbody>
           </table>
 
-          {!filtered.length && <p className="muted text-center py-12">No assessments to display.
+          {!filtered.length && <p className="muted text-center py-12">No reviewed reports to display.
           </p>}
         </div>
       </div>

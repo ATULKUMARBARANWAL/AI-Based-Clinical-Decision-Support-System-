@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 
 import SectionLayout from "@/shared/SectionLayout";
 
@@ -36,14 +35,7 @@ export default function HeroSection() {
 
           {/* Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/auth/login"
-              className="inline-flex items-center justify-center gap-3 rounded-lg bg-[#007c98] px-7 py-4 font-semibold text-white transition-colors hover:bg-[#00647c]"
-            >
-              Access Patient Portal
 
-              <ArrowRight size={20} />
-            </Link>
 
             <Link
               href="#services"
